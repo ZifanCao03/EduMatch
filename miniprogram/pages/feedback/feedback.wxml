@@ -1,0 +1,98 @@
+<view class="page">
+  <!-- ====== 反馈类型 ====== -->
+  <view class="group">
+    <view class="group-title">反馈类型</view>
+    <view class="group-body">
+      <picker
+        mode="selector"
+        range="{{typeOptions}}"
+        bindchange="onTypeChange"
+        value="{{typeIndex}}"
+      >
+        <view class="picker-row">
+          <text class="picker-label">{{selectedType}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- ====== 反馈内容 ====== -->
+  <view class="group">
+    <view class="group-title">
+      反馈内容 <text class="required">*</text>
+      <text class="count-tip">{{contentLen}}/300</text>
+    </view>
+    <view class="group-body">
+      <textarea
+        class="content-input"
+        placeholder="请详细描述你遇到的问题或建议..."
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="300"
+        auto-height="{{true}}"
+        placeholder-style="color:#C7C7CC"
+      />
+    </view>
+  </view>
+
+  <!-- ====== 上传图片 ====== -->
+  <view class="group">
+    <view class="group-title">上传截图（选填，最多3张）</view>
+    <view class="image-list">
+      <view
+        wx:for="{{images}}"
+        wx:key="index"
+        class="image-item"
+      >
+        <image
+          class="img"
+          src="{{item}}"
+          mode="aspectFill"
+        />
+        <view
+          class="img-remove"
+          bindtap="onRemoveImage"
+          data-index="{{index}}"
+        >
+          <text>✕</text>
+        </view>
+      </view>
+      <view
+        class="image-add"
+        bindtap="onChooseImage"
+        wx:if="{{images.length < 3}}"
+      >
+        <text class="add-icon">+</text>
+        <text class="add-text">{{images.length}}/3</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 联系方式 ====== -->
+  <view class="group">
+    <view class="group-title">联系方式（选填）</view>
+    <view class="group-body">
+      <input
+        class="contact-input"
+        placeholder="手机号或微信号，方便客服与你联系"
+        value="{{contact}}"
+        bindinput="onContactInput"
+        maxlength="30"
+        placeholder-style="color:#C7C7CC"
+      />
+    </view>
+  </view>
+
+  <!-- ====== 提交按钮 ====== -->
+  <view class="submit-area">
+    <button
+      class="submit-btn"
+      bindtap="onSubmit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+    >
+      提交反馈
+    </button>
+  </view>
+</view>

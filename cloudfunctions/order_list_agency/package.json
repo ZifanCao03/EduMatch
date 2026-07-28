@@ -1,0 +1,9 @@
+{
+  "name": "order_list_agency",
+  "version": "1.0.0",
+  "description": "中介端订单列表",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

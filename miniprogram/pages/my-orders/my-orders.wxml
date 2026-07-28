@@ -1,0 +1,114 @@
+<view class="page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">我的订单</text>
+    <text class="subtitle">追踪你的报名、试讲与授课进度</text>
+  </view>
+
+  <!-- 状态筛选横滑标签栏 -->
+  <scroll-view class="tabs-bar" scroll-x="true" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab-chip {{currentTab === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      <text>{{item.label}}</text>
+      <text class="tab-count" wx:if="{{item.count > 0}}">{{item.count}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 订单列表 -->
+  <scroll-view
+    class="order-list"
+    scroll-y="true"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading && filteredOrders.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">正在加载订单...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:elif="{{!loading && filteredOrders.length === 0}}">
+      <view class="empty-icon">
+        <text class="empty-emoji">📋</text>
+      </view>
+      <text class="empty-title">{{currentTab === 'all' ? '暂无订单' : '该状态下暂无订单'}}</text>
+      <text class="empty-desc">{{currentTab === 'all' ? '去接单大厅看看有没有合适的订单吧' : '订单状态会随进度自动更新'}}</text>
+    </view>
+
+    <!-- 订单卡片 -->
+    <view
+      wx:for="{{filteredOrders}}"
+      wx:key="_id"
+      class="order-card"
+    >
+      <!-- 卡片头部：订单编号 + 状态标签 -->
+      <view class="oc-header">
+        <text class="oc-id" wx:if="{{item.orderNumber}}">#{{item.orderNumber}}</text>
+        <view class="oc-status status-{{item.intentionStatus}}">{{item.statusLabel}}</view>
+      </view>
+
+      <!-- 卡片主体：科目图标 + 订单信息 -->
+      <view class="oc-body">
+        <view class="oc-subject-icon" style="background: {{item.subjectColor}};">
+          <text class="oc-subject-text">{{item.subjectShort}}</text>
+        </view>
+        <view class="oc-info">
+          <text class="oc-name">{{item.subjectText}}</text>
+          <text class="oc-grade" wx:if="{{item.grade}}">{{item.grade}}</text>
+          <view class="oc-meta">
+            <text class="oc-price">¥{{item.priceText}}<text class="oc-unit">/小时</text></text>
+            <text class="oc-location" wx:if="{{item.address}}">{{item.address}}</text>
+          </view>
+          <text class="oc-time" wx:if="{{item.timeText}}">{{item.timeText}}</text>
+        </view>
+      </view>
+
+      <!-- 卡片底部：操作按钮区 -->
+      <view class="oc-footer">
+        <!-- 报名中：取消报名 + 查看详情 -->
+        <block wx:if="{{item.intentionStatus === 'applied'}}">
+          <button class="foot-btn btn-gray" bindtap="onCancelApply" data-id="{{item._id}}">取消报名</button>
+          <button class="foot-btn btn-outline" bindtap="onViewDetail" data-id="{{item.order_id}}">查看详情</button>
+        </block>
+
+        <!-- 被邀请：拒绝 + 接受邀请 -->
+        <block wx:elif="{{item.intentionStatus === 'invited'}}">
+          <button class="foot-btn btn-gray" bindtap="onReject" data-id="{{item._id}}">拒绝</button>
+          <button class="foot-btn btn-primary" bindtap="onAcceptInvite" data-id="{{item._id}}" data-order="{{item}}">接受邀请</button>
+        </block>
+
+        <!-- 试讲中：查看安排 + 联系中介 -->
+        <block wx:elif="{{item.intentionStatus === 'trial'}}">
+          <button class="foot-btn btn-outline" bindtap="onViewArrange" data-id="{{item._id}}">查看安排</button>
+          <button class="foot-btn btn-primary" bindtap="onContactAgency" data-id="{{item._id}}" data-order="{{item}}">联系中介</button>
+        </block>
+
+        <!-- 进行中：授课记录 + 联系家长 -->
+        <block wx:elif="{{item.intentionStatus === 'active'}}">
+          <button class="foot-btn btn-outline" bindtap="onTeachRecord" data-id="{{item._id}}">授课记录</button>
+          <button class="foot-btn btn-primary" bindtap="onContactParent" data-id="{{item._id}}" data-order="{{item}}">联系家长</button>
+        </block>
+
+        <!-- 已完成：评价 -->
+        <block wx:elif="{{item.intentionStatus === 'completed'}}">
+          <button class="foot-btn btn-primary" bindtap="onReview" data-id="{{item._id}}">评价</button>
+        </block>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="list-bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 自定义底部导航栏 -->
+  <tab-bar active="my-orders" />
+</view>

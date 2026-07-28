@@ -1,0 +1,90 @@
+<!-- ====== 帮助与反馈 ====== -->
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-left" bindtap="onBack"><text class="nav-back-icon">‹</text></view>
+      <text class="nav-title">帮助与反馈</text>
+    </view>
+  </view>
+
+  <scroll-view class="page-body" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- ====== 模块 1：常见问题 ====== -->
+    <view class="section">
+      <view class="section-title">常见问题</view>
+      <view class="card">
+        <view
+          wx:for="{{faqList}}"
+          wx:key="id"
+          class="faq-item"
+        >
+          <view class="faq-q" bindtap="onToggleFaq" data-id="{{item.id}}">
+            <text class="faq-q-text">{{item.q}}</text>
+            <text class="faq-arrow {{item.open ? 'open' : ''}}">›</text>
+          </view>
+          <view class="faq-a {{item.open ? 'show' : ''}}">
+            <text class="faq-a-text">{{item.a}}</text>
+          </view>
+          <view class="faq-divider" wx:if="{{index < faqList.length - 1}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 模块 2：人工咨询 ====== -->
+    <view class="section">
+      <view class="section-title">联系客服</view>
+      <view class="card menu-card">
+        <view class="menu-row" bindtap="onContactService">
+          <view class="menu-left">
+            <view class="menu-icon-wrap" style="background: #EDE9FE;">
+              <text class="menu-icon">💬</text>
+            </view>
+            <view class="menu-text-wrap">
+              <text class="menu-row-title">人工咨询</text>
+              <text class="menu-row-desc">联系在线客服获取帮助</text>
+            </view>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 模块 3：评价反馈 ====== -->
+    <view class="section">
+      <view class="section-title">评价</view>
+      <view class="card menu-card">
+        <view class="menu-row" bindtap="onFeedback">
+          <view class="menu-left">
+            <view class="menu-icon-wrap" style="background: #FEF3C7;">
+              <text class="menu-icon">✍️</text>
+            </view>
+            <view class="menu-text-wrap">
+              <text class="menu-row-title">评价反馈</text>
+              <text class="menu-row-desc">提交你的使用体验与建议</text>
+            </view>
+          </view>
+          <text class="menu-arrow">›</text>
+        </view>
+        <view class="menu-divider"></view>
+        <view class="menu-row">
+          <view class="menu-left">
+            <view class="menu-icon-wrap" style="background: #D1FAE5;">
+              <text class="menu-icon">⭐</text>
+            </view>
+            <view class="menu-text-wrap">
+              <text class="menu-row-title">综合评分</text>
+              <text class="menu-row-desc">累计 {{rating.count || 0}} 次评价</text>
+            </view>
+          </view>
+          <view class="menu-value">
+            <text class="rating-num">{{rating.avg || '--'}}</text>
+            <text class="rating-unit" wx:if="{{rating.avg}}">分</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,181 @@
+<view class="page">
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载订单数据...</text>
+  </view>
+
+  <!-- 编辑表单 -->
+  <scroll-view
+    wx:else
+    class="form-scroll"
+    scroll-y="true"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <text class="page-title">编辑订单</text>
+      <text class="page-no" wx:if="{{orderNumber}}">#{{orderNumber}}</text>
+      <text class="page-desc">修改以下字段后点击保存，修改将同步到教员端</text>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="form-card">
+      <!-- 科目 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>科目</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.subject ? 'has-error' : ''}}"
+          placeholder="例如：数学、物理、英语"
+          value="{{form.subject}}"
+          data-field="subject"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.subject}}">{{errors.subject}}</text>
+      </view>
+
+      <!-- 年级 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>年级</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.grade ? 'has-error' : ''}}"
+          placeholder="例如：高一、初三、小学五年级"
+          value="{{form.grade}}"
+          data-field="grade"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.grade}}">{{errors.grade}}</text>
+      </view>
+
+      <!-- 上课地址 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>上课地址</text>
+          <text class="required">*</text>
+        </view>
+        <view class="location-picker {{errors.address ? 'has-error' : ''}} {{form.address ? 'has-value' : ''}}" bindtap="onChooseLocation">
+          <view class="lp-icon">
+            <text>📍</text>
+          </view>
+          <view class="lp-content">
+            <text class="lp-text" wx:if="{{form.address}}">{{form.address}}</text>
+            <text class="lp-placeholder" wx:else>点击选择上课地址</text>
+          </view>
+          <view class="lp-arrow">
+            <text>›</text>
+          </view>
+        </view>
+        <text class="field-error" wx:if="{{errors.address}}">{{errors.address}}</text>
+      </view>
+
+      <!-- 价格区间 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>课时费区间</text>
+          <text class="required">*</text>
+        </view>
+        <view class="price-range">
+          <view class="price-item">
+            <text class="price-symbol">¥</text>
+            <input
+              class="price-input {{errors.priceMin ? 'has-error' : ''}}"
+              type="digit"
+              placeholder="下限"
+              value="{{form.priceMin}}"
+              data-field="priceMin"
+              bindinput="onInputChange"
+            />
+          </view>
+          <text class="price-sep">—</text>
+          <view class="price-item">
+            <text class="price-symbol">¥</text>
+            <input
+              class="price-input {{errors.priceMax ? 'has-error' : ''}}"
+              type="digit"
+              placeholder="上限"
+              value="{{form.priceMax}}"
+              data-field="priceMax"
+              bindinput="onInputChange"
+            />
+          </view>
+          <text class="price-unit">/小时</text>
+        </view>
+        <text class="field-error" wx:if="{{errors.priceMin}}">{{errors.priceMin}}</text>
+        <text class="field-error" wx:if="{{errors.priceMax}}">{{errors.priceMax}}</text>
+      </view>
+
+      <!-- 上课频率 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>上课频率</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.frequency ? 'has-error' : ''}}"
+          placeholder="例如：每周2次"
+          value="{{form.frequency}}"
+          data-field="frequency"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.frequency}}">{{errors.frequency}}</text>
+      </view>
+
+      <!-- 每次时长 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>每次时长</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.duration ? 'has-error' : ''}}"
+          placeholder="例如：2小时"
+          value="{{form.duration}}"
+          data-field="duration"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.duration}}">{{errors.duration}}</text>
+      </view>
+
+      <!-- 备注 -->
+      <view class="field-group field-group-last">
+        <view class="field-label">
+          <text>备注</text>
+          <text class="optional">选填</text>
+        </view>
+        <textarea
+          class="field-textarea"
+          placeholder="如有其他要求请在此说明"
+          value="{{form.remark}}"
+          data-field="remark"
+          bindinput="onInputChange"
+          maxlength="200"
+          auto-height="{{true}}"
+        />
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-area">
+      <button class="save-btn {{saving ? 'loading' : ''}}" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中...' : '保存修改'}}
+      </button>
+      <button class="cancel-btn" bindtap="onCancel">
+        取消
+      </button>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="list-bottom-spacer"></view>
+  </scroll-view>
+</view>

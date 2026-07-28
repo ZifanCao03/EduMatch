@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>派派 · 中介端</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/cloudbase-sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- 腾讯地图 JavaScript API GL（Key 请替换为实际值） -->
+  <script src="https://map.qq.com/api/gljs?v=1.exp&key=TV7BZ-SOJHQ-MAH5E-2ZQAR-3DJKS-K4FTJ"></script>
+</head>
+<body>
+<div class="app">
+  <!-- ====== Sidebar ====== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+      <div>
+        <div class="logo-text">派派</div>
+        <div class="logo-sub">中介管理平台</div>
+      </div>
+    </div>
+    <div class="nav-section">主要功能</div>
+    <div class="nav-item active" data-page="dashboard"><i class="fas fa-chart-line"></i><span>工作台</span></div>
+    <div class="nav-item" data-page="orders"><i class="fas fa-file-alt"></i><span>订单管理</span><span class="nav-badge" id="navBadgeOrders">0</span></div>
+    <div class="nav-item" data-page="publish"><i class="fas fa-plus-circle"></i><span>发布订单</span></div>
+    <div class="nav-item" data-page="match"><i class="fas fa-brain"></i><span>智能匹配</span></div>
+    <div class="nav-section">资源管理</div>
+    <div class="nav-item" data-page="library"><i class="fas fa-users"></i><span>教员库</span></div>
+    <div class="nav-item" data-page="messages"><i class="fas fa-comment-dots"></i><span>消息中心</span><span class="nav-badge" id="navBadgeMsgs">0</span></div>
+    <div class="nav-section">系统</div>
+    <div class="nav-item" data-page="settings"><i class="fas fa-cog"></i><span>系统设置</span></div>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebarUser">
+        <div class="user-avatar" id="sidebarAvatar">中</div>
+        <div>
+          <div class="user-name" id="sidebarName">中介用户</div>
+          <div class="user-role">中介端</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()" title="退出"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </aside>
+
+  <!-- ====== Main ====== -->
+  <div class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="搜索订单、教员..." oninput="handleGlobalSearch()" />
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="navigateTo('publish')" title="发布订单"><i class="fas fa-plus"></i></button>
+        <button class="icon-btn" onclick="navigateTo('messages')" title="消息"><i class="far fa-bell"></i><span class="dot" id="msgDot" style="display:none"></span></button>
+        <button class="icon-btn" onclick="navigateTo('settings')" title="设置"><i class="fas fa-cog"></i></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- ====== Dashboard / 工作台 ====== -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-title">工作台</div>
+            <div class="page-subtitle" id="dashWelcome">欢迎回来！</div>
+          </div>
+          <button class="btn btn-primary" onclick="navigateTo('publish')"><i class="fas fa-plus"></i>快速发布订单</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-file-alt"></i></div>
+            <div class="stat-label">活跃订单</div>
+            <div class="stat-value" id="statActive">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-handshake"></i></div>
+            <div class="stat-label">本月成交</div>
+            <div class="stat-value" id="statDone">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fas fa-user-graduate"></i></div>
+            <div class="stat-label">教员总数</div>
+            <div class="stat-value" id="statStudents">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fas fa-bullhorn"></i></div>
+            <div class="stat-label">招募中</div>
+            <div class="stat-value" id="statPending">0</div>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header"><div class="card-title">订单趋势（近7天）</div></div>
+            <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">科目分布</div></div>
+            <div class="chart-wrap"><canvas id="subjectChart"></canvas></div>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">最近订单</div>
+              <button class="btn btn-ghost" onclick="navigateTo('orders')">查看全部 <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="table-wrap">
+              <table><thead><tr><th>订单编号</th><th>科目</th><th>年级</th><th>薪资</th><th>状态</th></tr></thead>
+              <tbody id="dashRecentOrders"></tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">待办提醒</div></div>
+            <div class="alert-list" id="alertList">
+              <div class="alert-item info"><div class="alert-title">欢迎使用派派中介端</div><div class="alert-desc">发布第一个订单，开始匹配学生</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Orders / 订单管理 ====== -->
+      <div class="page" id="page-orders">
+        <div class="page-header">
+          <div>
+            <div class="page-title">订单管理</div>
+            <div class="page-subtitle">管理所有订单，拖拽更新状态</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div class="view-toggle">
+              <button class="active" onclick="switchOrderView('kanban')">看板</button>
+              <button onclick="switchOrderView('table')">列表</button>
+            </div>
+            <button class="btn btn-primary" onclick="navigateTo('publish')"><i class="fas fa-plus"></i>发布订单</button>
+          </div>
+        </div>
+        <!-- Filter Bar -->
+        <div class="filter-bar" id="orderFilters">
+          <div class="filter-chip active" data-filter="all">全部</div>
+          <div class="filter-chip" data-filter="recruiting">招募中</div>
+          <div class="filter-chip" data-filter="in_progress">进行中</div>
+          <div class="filter-chip" data-filter="completed">已完成</div>
+          <div class="filter-chip" data-filter="cancelled">已取消</div>
+          <div class="filter-spacer"></div>
+          <label class="filter-label">科目</label>
+          <select class="form-select filter-select" id="orderSubjectFilter">
+            <option value="">无要求</option>
+          </select>
+          <label class="filter-label">年级</label>
+          <select class="form-select filter-select" id="orderGradeFilter">
+            <option value="">无要求</option>
+          </select>
+          <button class="btn btn-sm btn-primary" onclick="renderOrders()"><i class="fas fa-search"></i> 搜索</button>
+        </div>
+        <!-- Kanban View -->
+        <div id="orderViewKanban">
+          <div class="board-columns">
+            <div class="board-column">
+              <div class="column-header" style="border-bottom:2px solid var(--orange);">
+                <div class="column-title-row"><div class="column-dot" style="background:var(--orange);"></div><span class="column-title">招募中</span></div>
+                <span class="column-badge" style="background:var(--orange-bg);color:var(--orange);" id="countRecruiting">0</span>
+              </div>
+              <div class="column-body" id="colRecruiting" ondragover="handleDragOver(event)" ondrop="handleDrop(event,'recruiting')"></div>
+            </div>
+            <div class="board-column">
+              <div class="column-header" style="border-bottom:2px solid var(--primary);">
+                <div class="column-title-row"><div class="column-dot" style="background:var(--primary);"></div><span class="column-title">进行中</span></div>
+                <span class="column-badge" style="background:var(--primary-bg);color:var(--primary);" id="countInProgress">0</span>
+              </div>
+              <div class="column-body" id="colInProgress" ondragover="handleDragOver(event)" ondrop="handleDrop(event,'in_progress')"></div>
+            </div>
+            <div class="board-column">
+              <div class="column-header" style="border-bottom:2px solid var(--green);">
+                <div class="column-title-row"><div class="column-dot" style="background:var(--green);"></div><span class="column-title">已完成</span></div>
+                <span class="column-badge" style="background:var(--green-bg);color:var(--green);" id="countCompleted">0</span>
+              </div>
+              <div class="column-body" id="colCompleted" ondragover="handleDragOver(event)" ondrop="handleDrop(event,'completed')"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Table View -->
+        <div id="orderViewTable" style="display:none;">
+          <div class="card"><div class="table-wrap">
+            <table><thead><tr><th>编号</th><th>科目</th><th>年级</th><th>地址</th><th>薪资</th><th>时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="orderTableBody"></tbody></table>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- ====== Publish / 发布订单 ====== -->
+      <div class="page" id="page-publish">
+        <div class="page-header publish-page-header">
+          <div>
+            <div class="page-title">发布订单</div>
+            <div class="page-subtitle">AI 智能解析、截图识别，两种方式发布家教需求</div>
+          </div>
+          <div class="publish-mode-switch" id="publishModeSwitch">
+            <div class="mode-slider-bg" id="modeSliderBg"></div>
+            <button class="publish-mode-btn active" data-mode="ai" onclick="switchPublishMode('ai')">
+              <i class="fas fa-magic"></i> AI 智能解析
+            </button>
+            <button class="publish-mode-btn" data-mode="ocr" onclick="switchPublishMode('ocr')">
+              <i class="fas fa-camera"></i> 截图识别
+            </button>
+          </div>
+        </div>
+
+        <!-- Publish Body (connected background with mode) -->
+        <div class="publish-body-wrap" id="publishBodyWrap">
+          <div class="publish-layout">
+            <!-- LEFT: input panel + tips -->
+            <div>
+              <!-- AI Input Panel -->
+              <div class="publish-input-panel active" id="publishInputAI">
+                <div class="ai-input-area">
+                  <div class="ai-input-label"><i class="fas fa-magic"></i>AI 智能解析</div>
+                  <textarea class="ai-textarea" id="aiInput" placeholder="粘贴或输入家教需求，例如：&#10;找一位初二数学老师，在朝阳大悦城附近上课，时薪180元，周末上午2小时，要求985高校女生，擅长提分辅导"></textarea>
+                  <div style="display:flex;gap:10px;margin-top:12px;">
+                    <button class="btn btn-primary" onclick="parseAI()"><i class="fas fa-brain"></i>智能解析并填表</button>
+                    <button class="btn btn-secondary" onclick="clearAI()"><i class="fas fa-redo"></i>清空</button>
+                  </div>
+                  <div class="ai-result" id="aiResult"><div style="font-size:12px;color:#64748b;margin-bottom:8px;"><i class="fas fa-check-circle" style="color:var(--green);"></i> 解析成功</div><div id="aiTags"></div></div>
+                </div>
+              </div>
+
+              <!-- OCR Input Panel -->
+              <div class="publish-input-panel" id="publishInputOCR" style="display:none;">
+                <div class="ocr-section" style="display:block;">
+                  <div class="ocr-upload-area" id="ocrUploadArea">
+                    <label class="ocr-upload-label" for="ocrFileInput">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <span class="ocr-label-text">上传截图识别</span>
+                      <span class="ocr-hint-text">点击选择包含订单信息的聊天截图（支持微信/QQ截图）</span>
+                    </label>
+                    <input type="file" id="ocrFileInput" accept="image/*" onchange="handleOCRFile(event)" hidden />
+                  </div>
+                  <div class="ocr-processing" id="ocrProcessing">
+                    <div class="ocr-preview-wrap"><img id="ocrPreview" src="" alt="预览" /></div>
+                    <p class="ocr-processing-text">正在识别文字...</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tips -->
+              <div class="tip-card">
+                <div class="tip-title"><i class="fas fa-lightbulb" style="color:var(--orange);"></i>发布小贴士</div>
+                <div class="tip-list">
+                  <div><i class="fas fa-check"></i>详细地址有助于提高匹配精度</div>
+                  <div><i class="fas fa-check"></i>明确薪资范围可吸引更多学生</div>
+                  <div><i class="fas fa-check"></i>特殊要求请详细描述</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: order form -->
+            <div id="publishFormCard"><div class="loading"><div class="loading-spinner"></div>加载中...</div></div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="recent-section" id="recentSection">
+          <div class="recent-header"><span class="recent-title">最近发布</span><span class="recent-count" id="recentCount"></span></div>
+          <div id="recentList"></div>
+        </div>
+      </div>
+
+      <!-- ====== Match / 智能匹配 ====== -->
+      <div class="page" id="page-match">
+        <div class="page-header">
+          <div>
+            <div class="page-title">智能匹配</div>
+            <div class="page-subtitle">选择订单，查看系统推荐的匹配学生</div>
+          </div>
+        </div>
+        <div class="match-selector">
+          <select class="form-select" id="matchOrderSelect" onchange="loadMatchForOrder()" style="max-width:400px;">
+            <option value="">-- 请选择要匹配的订单 --</option>
+          </select>
+        </div>
+        <div id="matchContent">
+          <div class="empty-state">
+            <div class="empty-icon">🧠</div>
+            <div class="empty-title">选择订单开始匹配</div>
+            <div class="empty-desc">选择一个待匹配的订单，系统将根据距离、科目、价格筛选合适的教员</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Library / 教员库 ====== -->
+      <div class="page" id="page-library">
+        <div class="page-header">
+          <div>
+            <div class="page-title">教员库</div>
+            <div class="page-subtitle">浏览与管理所有注册教员</div>
+          </div>
+        </div>
+        <div class="library-layout">
+          <div class="filter-panel">
+            <div class="filter-title"><i class="fas fa-filter" style="color:var(--primary);"></i>筛选条件</div>
+            <div class="filter-section">
+              <div class="filter-section-title">可教科目</div>
+              <div id="libSubjectFilters"></div>
+            </div>
+            <div class="filter-section">
+              <div class="filter-section-title">可教年级</div>
+              <div id="libGradeFilters"></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="loadLibrary()"><i class="fas fa-search"></i>应用筛选</button>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span style="font-size:13px;color:var(--slate-500);" id="libCount">共找到 0 位教员</span>
+            </div>
+            <div class="tutor-grid" id="libTutorGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Messages / 消息中心 ====== -->
+      <div class="page" id="page-messages">
+        <div class="page-header">
+          <div>
+            <div class="page-title">消息中心</div>
+            <div class="page-subtitle">学生意向消息与沟通记录</div>
+          </div>
+        </div>
+        <div class="messages-layout" id="msgLayout">
+          <div class="msg-list" id="msgList"><div class="loading"><div class="loading-spinner"></div>加载中...</div></div>
+          <div class="msg-window" id="msgWindow">
+            <div class="msg-header">
+              <div style="font-weight:600;color:var(--slate-400);">选择一条消息查看详情</div>
+            </div>
+            <div class="msg-body" id="msgBody"><div class="empty-state"><div class="empty-icon">💬</div><div class="empty-title">暂无消息</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Settings / 系统设置 ====== -->
+      <div class="page" id="page-settings">
+        <div class="page-header">
+          <div>
+            <div class="page-title">系统设置</div>
+            <div class="page-subtitle">管理账号信息与匹配参数</div>
+          </div>
+        </div>
+        <div class="settings-layout">
+          <div class="settings-nav">
+            <div class="settings-nav-item active" data-section="profile"><i class="fas fa-user"></i>账号信息</div>
+            <div class="settings-nav-item" data-section="match-weight"><i class="fas fa-sliders-h"></i>匹配权重</div>
+            <div class="settings-nav-item" data-section="about"><i class="fas fa-info-circle"></i>关于</div>
+          </div>
+          <div>
+            <div class="settings-section active card" id="sec-profile">
+              <div class="card-header"><div class="card-title">账号信息</div></div>
+              <div class="form-group"><label class="form-label">用户 ID</label><input class="form-input" id="sUid" disabled /></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">角色</label><input class="form-input" value="中介" disabled /></div>
+                <div class="form-group"><label class="form-label">登录方式</label><input class="form-input" value="匿名登录" disabled /></div>
+              </div>
+              <div class="form-group"><label class="form-label">环境 ID</label><input class="form-input" id="sEnvId" disabled /></div>
+            </div>
+            <div class="settings-section card" id="sec-match-weight">
+              <div class="card-header"><div class="card-title">匹配算法权重配置</div></div>
+              <div class="weight-slider"><label><span>距离匹配权重</span><strong id="wtDistance">35%</strong></label><input type="range" min="0" max="100" value="35" oninput="updateWeightDisplay()" id="slDistance" /></div>
+              <div class="weight-slider"><label><span>薪资匹配权重</span><strong id="wtPrice">25%</strong></label><input type="range" min="0" max="100" value="25" oninput="updateWeightDisplay()" id="slPrice" /></div>
+              <div class="weight-slider"><label><span>科目匹配权重</span><strong id="wtSubject">25%</strong></label><input type="range" min="0" max="100" value="25" oninput="updateWeightDisplay()" id="slSubject" /></div>
+              <div class="weight-slider"><label><span>年级匹配权重</span><strong id="wtGrade">15%</strong></label><input type="range" min="0" max="100" value="15" oninput="updateWeightDisplay()" id="slGrade" /></div>
+            </div>
+            <div class="settings-section card" id="sec-about">
+              <div class="card-header"><div class="card-title">关于派派</div></div>
+              <p style="font-size:13px;color:var(--slate-500);line-height:1.8;">派派 · 家教智能匹配平台<br>中介端 Web 看板 v3.0<br>技术栈：CloudBase + Tesseract.js + Chart.js<br>连接小程序与中介，高效撮合家教订单</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Order Detail Modal (Apple-style redesign) -->
+<div class="modal-overlay" id="detailOverlay">
+  <div class="modal detail-modal" onclick="event.stopPropagation()">
+    <div class="detail-topbar">
+      <span class="detail-order-no" id="detailNo"></span>
+      <button class="modal-close" onclick="closeDetail()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="detail-divider"></div>
+    <div class="modal-body detail-body">
+      <!-- 标题 -->
+      <div class="detail-title" id="detailSubject">--</div>
+      <!-- 四格信息卡片 -->
+      <div class="detail-info-grid">
+        <div class="detail-info-cell">
+          <div class="dic-label">科目</div>
+          <div class="dic-value" id="dSubject">--</div>
+        </div>
+        <div class="detail-info-cell">
+          <div class="dic-label">年级</div>
+          <div class="dic-value" id="dGrade">--</div>
+        </div>
+        <div class="detail-info-cell">
+          <div class="dic-label">时薪</div>
+          <div class="dic-value dic-price" id="dPrice">--</div>
+        </div>
+        <div class="detail-info-cell">
+          <div class="dic-label">状态</div>
+          <div class="dic-value" id="dStatusBadge">--</div>
+        </div>
+      </div>
+      <!-- 详情区 -->
+      <div class="detail-section">
+        <div class="detail-section-title">📍 上课地址</div>
+        <div class="detail-section-text" id="dAddr">--</div>
+      </div>
+      <div class="detail-section" id="dLocationSection" style="display:none;">
+        <div class="detail-section-title">🗺️ 地图坐标</div>
+        <div class="detail-section-text" id="dLocation">--</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">🕐 上课时间</div>
+        <div class="detail-section-text" id="dSchedule">--</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">📝 特殊要求</div>
+        <div class="detail-section-text" id="dRemark">--</div>
+      </div>
+      <div class="detail-section" id="dTeacherSection" style="display:none;">
+        <div class="detail-section-title">👤 接单老师</div>
+        <div class="detail-section-text" id="dTeacher">--</div>
+      </div>
+      <!-- 底部信息 -->
+      <div class="detail-meta" id="dMeta">--</div>
+      <!-- 操作按钮 -->
+      <div class="detail-actions">
+        <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="editCurrentOrder()"><i class="fas fa-edit"></i> 编辑订单</button>
+        <button class="btn btn-danger" style="flex:1;justify-content:center;" onclick="deleteCurrentOrder()"><i class="fas fa-trash"></i> 删除订单</button>
+      </div>
+      <div class="detail-warning">⚠️ 删除后不可恢复，请谨慎操作</div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Order Modal -->
+<div class="modal-overlay" id="editOverlay">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title">编辑订单 <span style="font-size:11px;color:var(--slate-400);" id="editNo"></span></div>
+      <button class="modal-close" onclick="closeEdit()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">科目 <span class="required">*</span></label><input class="form-input" id="eSubject" /></div>
+        <div class="form-group"><label class="form-label">年级 <span class="required">*</span></label><input class="form-input" id="eGrade" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">上课地址 <span class="required">*</span></label><input class="form-input" id="eAddress" /></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">最低价格</label><input class="form-input" id="ePriceMin" type="number" /></div>
+        <div class="form-group"><label class="form-label">最高价格</label><input class="form-input" id="ePriceMax" type="number" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">上课频率</label><input class="form-input" id="eFrequency" /></div>
+        <div class="form-group"><label class="form-label">每次时长</label><input class="form-input" id="eDuration" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">备注</label><textarea class="form-input" id="eRemark" rows="2"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeEdit()">取消</button>
+      <button class="btn btn-primary" onclick="saveEdit()">保存修改</button>
+    </div>
+  </div>
+</div>
+
+<!-- Map Picker Modal -->
+<div class="modal-overlay" id="mapOverlay">
+  <div class="modal map-modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-map-marker-alt" style="color:var(--red);"></i> 选择上课地址</div>
+      <button class="modal-close" onclick="closeMapModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" style="padding:0;">
+      <div class="map-search-bar">
+        <i class="fas fa-search"></i>
+        <div class="map-search-input-wrap">
+          <input type="text" id="mapSearchInput" placeholder="搜索地址..." autocomplete="off" />
+          <div class="map-search-suggestions" id="mapSearchSuggestions"></div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="searchMapAddress()">搜索</button>
+      </div>
+      <div id="mapContainer"></div>
+      <div class="map-selected-address" id="mapSelectedAddress">
+        <i class="fas fa-map-pin"></i>
+        <span id="mapAddrText">点击地图选择位置，或使用定位按钮</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="locateMe()"><i class="fas fa-location-crosshairs"></i> 定位到我</button>
+      <button class="btn btn-primary" onclick="confirmMapLocation()"><i class="fas fa-check"></i> 确认地址</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <div><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+/* ====== 登录页 · Apple 风格 ====== */
+
+.page {
+  height: 100vh;
+  background: linear-gradient(160deg, #eef2ff 0%, #f5f3ff 40%, #fdf2f8 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 背景装饰圆 */
+.bg-decor {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.bg-circle.c1 {
+  width: 500rpx; height: 500rpx;
+  background: #4f46e5;
+  top: -180rpx; right: -120rpx;
+}
+
+.bg-circle.c2 {
+  width: 360rpx; height: 360rpx;
+  background: #7c3aed;
+  bottom: 200rpx; left: -100rpx;
+}
+
+.bg-circle.c3 {
+  width: 240rpx; height: 240rpx;
+  background: #a855f7;
+  top: 400rpx; right: -60rpx;
+  opacity: 0.08;
+}
+
+/* 主体 */
+.login-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 48rpx 80rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo */
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 56rpx;
+}
+
+.logo-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+  box-shadow: 0 16rpx 48rpx rgba(79, 70, 229, 0.3);
+}
+
+.logo-icon text {
+  font-size: 80rpx;
+  line-height: 1;
+  filter: brightness(0) invert(1);
+}
+
+.app-name {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #1a1a2e;
+  letter-spacing: 2rpx;
+  margin-bottom: 12rpx;
+}
+
+.app-tagline {
+  font-size: 28rpx;
+  color: #6b7280;
+}
+
+/* 特性 */
+.features {
+  display: flex;
+  gap: 40rpx;
+  margin-bottom: 64rpx;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.feat-icon {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #4f46e5;
+  background: rgba(79, 70, 229, 0.08);
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.feat-text {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+/* 登录按钮 */
+.login-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-btn {
+  width: 100%;
+  height: 104rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  gap: 12rpx;
+}
+
+.login-btn:active {
+  transform: scale(0.97);
+}
+
+.login-btn.logging {
+  opacity: 0.7;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+/* 手机号登录（主按钮） */
+.login-btn-phone {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 12rpx 36rpx rgba(79, 70, 229, 0.35);
+}
+
+.login-btn-phone:active {
+  box-shadow: 0 6rpx 20rpx rgba(79, 70, 229, 0.25);
+}
+
+/* 微信登录（次按钮） */
+.login-btn-wechat {
+  background: #fff;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  border: 2rpx solid #e5e7eb;
+}
+
+.login-btn-wechat:active {
+  background: #f9fafb;
+}
+
+.login-btn-icon {
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.login-btn-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1rpx;
+}
+
+.login-btn-wechat .login-btn-text {
+  color: #374151;
+  font-weight: 600;
+}
+
+/* 分割线 */
+.login-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 32rpx 0;
+  gap: 16rpx;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: #e5e7eb;
+}
+
+.divider-text {
+  font-size: 24rpx;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+/* 隐私说明 */
+.privacy-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  margin-top: 32rpx;
+}
+
+.privacy-desc {
+  font-size: 24rpx;
+  color: #9ca3af;
+}
+
+.privacy-link {
+  font-size: 24rpx;
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+/* 底部 */
+.login-footer {
+  position: absolute;
+  bottom: 80rpx;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #c4b5fd;
+}
+
+/* 隐私详情页 */
+.privacy-detail-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.privacy-detail-header {
+  padding: 44rpx 32rpx 24rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.privacy-detail-back {
+  font-size: 28rpx;
+  color: #4f46e5;
+  font-weight: 500;
+}
+
+.privacy-detail-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.privacy-detail-body {
+  flex: 1;
+  padding: 32rpx;
+}
+
+.privacy-detail-text {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}

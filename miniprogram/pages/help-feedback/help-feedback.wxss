@@ -1,0 +1,229 @@
+/* ====== 帮助与反馈 · Apple 风格 ====== */
+
+.page {
+  min-height: 100vh;
+  background: #F2F2F7;
+}
+
+/* ====== 自定义导航栏 ====== */
+.nav-bar {
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 24rpx;
+  position: relative;
+  border-bottom: 1rpx solid #F2F2F7;
+}
+
+.nav-left {
+  position: absolute;
+  left: 12rpx;
+  width: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+.nav-back-icon {
+  font-size: 48rpx;
+  color: #4f46e5;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+}
+
+.page-body {
+  height: calc(100vh - 88rpx);
+}
+
+/* ====== Section ====== */
+.section {
+  margin: 0 32rpx 28rpx;
+}
+
+.section-title {
+  font-size: 24rpx;
+  color: #8E8E93;
+  text-transform: uppercase;
+  padding: 0 8rpx 12rpx;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+
+/* ====== 卡片 ====== */
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.03);
+}
+
+.menu-card {
+  padding: 0;
+}
+
+/* ====== FAQ ====== */
+.faq-item {
+  overflow: hidden;
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 28rpx;
+  min-height: 88rpx;
+  transition: background 0.15s;
+}
+
+.faq-q:active {
+  background: #F9FAFB;
+}
+
+.faq-q-text {
+  font-size: 28rpx;
+  color: #1C1C1E;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.faq-arrow {
+  font-size: 32rpx;
+  color: #C7C7CC;
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+
+.faq-arrow.open {
+  transform: rotate(90deg);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-a.show {
+  max-height: 600rpx;
+}
+
+.faq-a-text {
+  display: block;
+  padding: 0 28rpx 28rpx;
+  font-size: 26rpx;
+  color: #6B7280;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.faq-divider {
+  height: 1rpx;
+  background: #F2F2F7;
+  margin: 0 28rpx;
+}
+
+/* ====== 菜单行 ====== */
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  min-height: 96rpx;
+  transition: background 0.15s;
+}
+
+.menu-row:active {
+  background: #F9FAFB;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-icon-wrap {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+}
+
+.menu-text-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-row-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1C1C1E;
+  margin-bottom: 4rpx;
+}
+
+.menu-row-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #C7C7CC;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.menu-divider {
+  height: 1rpx;
+  background: #F2F2F7;
+  margin: 0 28rpx;
+}
+
+.menu-value {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.rating-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #F59E0B;
+}
+
+.rating-unit {
+  font-size: 24rpx;
+  color: #F59E0B;
+  margin-left: 4rpx;
+}
+
+/* ====== 底部安全区 ====== */
+.safe-bottom {
+  height: 120rpx;
+  height: calc(120rpx + constant(safe-area-inset-bottom));
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}

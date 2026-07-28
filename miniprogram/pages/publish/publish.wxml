@@ -1,0 +1,284 @@
+<view class="page">
+  <!-- 页面标题区 -->
+  <view class="page-header">
+    <text class="page-title">发布新订单</text>
+    <text class="page-desc">填写以下信息，系统将自动匹配附近的学生</text>
+  </view>
+
+  <!-- 输入方式切换 -->
+  <view class="mode-switch">
+    <view
+      class="mode-tab {{inputMode === 'manual' ? 'active' : ''}}"
+      data-mode="manual"
+      bindtap="onModeSwitch"
+    >
+      <text class="mode-icon">✏️</text>
+      <text>手动输入</text>
+    </view>
+    <view
+      class="mode-tab {{inputMode === 'ocr' ? 'active' : ''}}"
+      data-mode="ocr"
+      bindtap="onModeSwitch"
+    >
+      <text class="mode-icon">📸</text>
+      <text>截图识别</text>
+    </view>
+    <view
+      class="mode-tab {{inputMode === 'voice' ? 'active' : ''}}"
+      data-mode="voice"
+      bindtap="onModeSwitch"
+    >
+      <text class="mode-icon">🎙️</text>
+      <text>语音输入</text>
+    </view>
+  </view>
+
+  <!-- ================================================================
+       截图识别模式
+       ================================================================ -->
+  <view wx:if="{{inputMode === 'ocr'}}" class="ocr-section">
+    <!-- 说明卡片 -->
+    <view class="ocr-intro">
+      <view class="ocr-intro-icon">📸</view>
+      <view class="ocr-intro-text">
+        <text class="ocr-intro-title">上传聊天截图，自动识别订单信息</text>
+        <text class="ocr-intro-desc">支持微信/QQ聊天截图，系统将自动提取科目、年级、地址、价格等关键字段</text>
+      </view>
+    </view>
+
+    <!-- 上传区域 -->
+    <view class="ocr-upload-area" wx:if="{{!ocrRecognizing}}">
+      <!-- 未选择图片时显示占位按钮 -->
+      <view class="ocr-upload-btn" bindtap="onChooseImage">
+        <view class="ocr-upload-plus">
+          <text>+</text>
+        </view>
+        <text class="ocr-upload-label">上传截图识别</text>
+        <text class="ocr-upload-hint">点击选择包含订单信息的聊天截图</text>
+      </view>
+    </view>
+
+    <!-- 识别中 -->
+    <view class="ocr-processing" wx:if="{{ocrRecognizing}}">
+      <view class="ocr-preview-wrap">
+        <image class="ocr-preview" src="{{ocrImagePath}}" mode="widthFix" />
+      </view>
+      <view class="ocr-scanning">
+        <view class="ocr-scan-line"></view>
+      </view>
+      <text class="ocr-processing-text">正在识别图片中的文字...</text>
+    </view>
+  </view>
+
+  <!-- ================================================================
+       手动输入表单（manual 模式）
+       ================================================================ -->
+  <scroll-view
+    wx:if="{{inputMode === 'manual'}}"
+    class="form-scroll"
+    scroll-y="true"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <!-- 表单卡片 -->
+    <view class="form-card">
+      <!-- 科目 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>科目</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.subject ? 'has-error' : ''}}"
+          placeholder="例如：数学、物理、英语"
+          value="{{form.subject}}"
+          data-field="subject"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.subject}}">{{errors.subject}}</text>
+      </view>
+
+      <!-- 年级 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>年级</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.grade ? 'has-error' : ''}}"
+          placeholder="例如：高一、初三、小学五年级"
+          value="{{form.grade}}"
+          data-field="grade"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.grade}}">{{errors.grade}}</text>
+      </view>
+
+      <!-- 上课地址（地图选点） -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>上课地址</text>
+          <text class="required">*</text>
+        </view>
+        <view class="location-picker {{errors.address ? 'has-error' : ''}} {{form.address ? 'has-value' : ''}}" bindtap="onChooseLocation">
+          <view class="lp-icon">
+            <text>📍</text>
+          </view>
+          <view class="lp-content">
+            <text class="lp-text" wx:if="{{form.address}}">{{form.address}}</text>
+            <text class="lp-placeholder" wx:else>点击选择上课地址</text>
+          </view>
+          <view class="lp-arrow">
+            <text>›</text>
+          </view>
+        </view>
+        <text class="field-error" wx:if="{{errors.address}}">{{errors.address}}</text>
+      </view>
+
+      <!-- 价格区间 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>课时费区间</text>
+          <text class="required">*</text>
+        </view>
+        <view class="price-range">
+          <view class="price-item">
+            <text class="price-symbol">¥</text>
+            <input
+              class="price-input {{errors.priceMin ? 'has-error' : ''}}"
+              type="digit"
+              placeholder="下限"
+              value="{{form.priceMin}}"
+              data-field="priceMin"
+              bindinput="onInputChange"
+            />
+          </view>
+          <text class="price-sep">—</text>
+          <view class="price-item">
+            <text class="price-symbol">¥</text>
+            <input
+              class="price-input {{errors.priceMax ? 'has-error' : ''}}"
+              type="digit"
+              placeholder="上限"
+              value="{{form.priceMax}}"
+              data-field="priceMax"
+              bindinput="onInputChange"
+            />
+          </view>
+          <text class="price-unit">/小时</text>
+        </view>
+        <text class="field-error" wx:if="{{errors.priceMin}}">{{errors.priceMin}}</text>
+        <text class="field-error" wx:if="{{errors.priceMax}}">{{errors.priceMax}}</text>
+      </view>
+
+      <!-- 上课频率 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>上课频率</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.frequency ? 'has-error' : ''}}"
+          placeholder="例如：每周2次"
+          value="{{form.frequency}}"
+          data-field="frequency"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.frequency}}">{{errors.frequency}}</text>
+      </view>
+
+      <!-- 每次时长 -->
+      <view class="field-group">
+        <view class="field-label">
+          <text>每次时长</text>
+          <text class="required">*</text>
+        </view>
+        <input
+          class="field-input {{errors.duration ? 'has-error' : ''}}"
+          placeholder="例如：2小时"
+          value="{{form.duration}}"
+          data-field="duration"
+          bindinput="onInputChange"
+          maxlength="20"
+        />
+        <text class="field-error" wx:if="{{errors.duration}}">{{errors.duration}}</text>
+      </view>
+
+      <!-- 备注 -->
+      <view class="field-group field-group-last">
+        <view class="field-label">
+          <text>备注</text>
+          <text class="optional">选填</text>
+        </view>
+        <textarea
+          class="field-textarea"
+          placeholder="如有其他要求请在此说明，例如：需要老师有竞赛经验、希望就近选择等"
+          value="{{form.remark}}"
+          data-field="remark"
+          bindinput="onInputChange"
+          maxlength="200"
+          auto-height="{{true}}"
+        />
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <view class="submit-area">
+      <button
+        class="submit-btn {{submitting ? 'loading' : ''}}"
+        bindtap="onSubmit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '发布中...' : '发布订单'}}
+      </button>
+    </view>
+
+    <!-- 最近发布（为空时不显示） -->
+    <view class="recent-section" wx:if="{{recentOrders.length > 0}}">
+      <view class="recent-header">
+        <text class="recent-title">最近发布</text>
+        <text class="recent-count">{{recentOrders.length}} 个订单</text>
+      </view>
+      <view
+        wx:for="{{recentOrders}}"
+        wx:key="_id"
+        class="recent-card"
+      >
+        <view class="rc-left">
+          <text class="rc-subject">{{item.subject}}</text>
+          <text class="rc-grade">{{item.grade}}</text>
+        </view>
+        <view class="rc-right">
+          <text class="rc-price">¥{{item.price_min}}~{{item.price_max}}</text>
+          <text class="rc-time">{{item.timeText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="list-bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- ================================================================
+       语音输入占位（预留）
+       ================================================================ -->
+  <view wx:if="{{inputMode === 'voice'}}" class="voice-placeholder">
+    <view class="voice-icon-wrap">
+      <text class="voice-emoji">🎙️</text>
+    </view>
+    <text class="voice-title">语音快速发布</text>
+    <text class="voice-desc">长按下方按钮，口述订单信息\nAI 将自动识别并填充表单</text>
+    <view class="voice-btn-area">
+      <view class="voice-record-btn">
+        <text>按住 说话</text>
+      </view>
+    </view>
+    <text class="voice-tip">此功能即将上线，请先使用手动输入</text>
+  </view>
+
+  <!-- 自定义底部导航栏 -->
+  <tab-bar active="publish" />
+</view>

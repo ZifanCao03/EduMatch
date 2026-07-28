@@ -1,0 +1,9 @@
+{
+  "name": "order_list_teacher",
+  "version": "1.0.0",
+  "description": "教员端订单列表",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

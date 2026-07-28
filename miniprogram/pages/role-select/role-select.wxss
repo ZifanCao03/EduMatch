@@ -1,0 +1,92 @@
+.page {
+  padding: 60rpx 32rpx;
+  min-height: 100vh;
+  background: #F2F2F7;
+}
+
+.header {
+  margin-bottom: 48rpx;
+  padding-left: 8rpx;
+}
+
+.title {
+  display: block;
+  font-size: 68rpx;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-bottom: 12rpx;
+  letter-spacing: -1rpx;
+}
+
+.desc {
+  font-size: 30rpx;
+  color: #8E8E93;
+  font-weight: 400;
+}
+
+/* 卡片 */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.role-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 36rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  transition: all 0.2s;
+}
+
+.role-card:active {
+  background: #F2F2F7;
+  transform: scale(0.99);
+}
+
+.card-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  flex-shrink: 0;
+}
+
+.teacher-bg {
+  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+}
+
+.agent-bg {
+  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+}
+
+.card-content {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  margin-bottom: 6rpx;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  color: #8E8E93;
+  line-height: 1.4;
+}
+
+.card-arrow {
+  font-size: 48rpx;
+  color: #C7C7CC;
+  font-weight: 300;
+  margin-left: 12rpx;
+}

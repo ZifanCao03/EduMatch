@@ -1,0 +1,344 @@
+/* ====== 认证中心 · Apple 风格 ====== */
+
+.page {
+  min-height: 100vh;
+  background: #F2F2F7;
+}
+
+/* ====== 自定义导航栏 ====== */
+.nav-bar {
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  padding: 0 24rpx;
+  position: relative;
+  border-bottom: 1rpx solid #F2F2F7;
+}
+
+.nav-left {
+  position: absolute;
+  left: 12rpx;
+  width: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+.nav-back-icon {
+  font-size: 48rpx;
+  color: #4f46e5;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+}
+
+.page-body {
+  height: calc(100vh - 88rpx);
+}
+
+/* ====== 状态卡片 ====== */
+.status-card {
+  margin: 24rpx 32rpx;
+  padding: 40rpx 32rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-none {
+  background: #F2F2F7;
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #FFF9E6, #FFF3CC);
+}
+
+.status-approved {
+  background: linear-gradient(135deg, #E8F8EE, #D4F1E0);
+}
+
+.status-rejected {
+  background: linear-gradient(135deg, #FFECEC, #FFDDDD);
+}
+
+.status-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.status-none .status-icon-wrap { background: #E5E5EA; }
+.status-pending .status-icon-wrap { background: rgba(251, 191, 36, 0.2); }
+.status-approved .status-icon-wrap { background: rgba(16, 185, 129, 0.2); }
+.status-rejected .status-icon-wrap { background: rgba(239, 68, 68, 0.15); }
+
+.status-icon {
+  font-size: 44rpx;
+}
+
+.status-none .status-icon { color: #8E8E93; }
+.status-pending .status-icon { color: #D97706; }
+.status-approved .status-icon { color: #059669; }
+.status-rejected .status-icon { color: #DC2626; }
+
+.status-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-bottom: 8rpx;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  color: #8E8E93;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ====== 审核进度条 ====== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-top: 28rpx;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+}
+
+.bar-step {
+  font-size: 22rpx;
+  color: #C7C7CC;
+  text-align: center;
+  flex-shrink: 0;
+  width: 80rpx;
+}
+
+.bar-step.active {
+  color: #D97706;
+  font-weight: 600;
+}
+
+.bar-line {
+  flex: 1;
+  height: 3rpx;
+  background: #E5E5EA;
+  margin: 0 4rpx;
+}
+
+.bar-line.active {
+  background: #D97706;
+}
+
+/* ====== Section ====== */
+.section {
+  margin: 0 32rpx 28rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  gap: 10rpx;
+}
+
+.title-dot {
+  font-size: 20rpx;
+}
+
+.title-dot.required {
+  color: #4f46e5;
+}
+
+.title-tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  font-weight: 500;
+}
+
+.title-tag.required {
+  background: #EDE9FE;
+  color: #4f46e5;
+}
+
+.title-tag.optional {
+  background: #E5E5EA;
+  color: #8E8E93;
+}
+
+/* ====== 卡片 ====== */
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.03);
+}
+
+.card-label {
+  font-size: 26rpx;
+  color: #8E8E93;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+/* ====== 上传区域 ====== */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 320rpx;
+  background: #F9FAFB;
+  border: 2rpx dashed #D1D5DB;
+  border-radius: 16rpx;
+  transition: all 0.15s;
+}
+
+.upload-area:active {
+  background: #F2F2F7;
+  border-color: #4f46e5;
+}
+
+.upload-icon {
+  font-size: 56rpx;
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #4f46e5;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.upload-hint {
+  font-size: 24rpx;
+  color: #C7C7CC;
+}
+
+/* ====== 图片预览 ====== */
+.preview-area {
+  position: relative;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.preview-img {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+}
+
+.preview-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20rpx;
+  transition: background 0.2s;
+}
+
+.preview-mask:active {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.preview-del {
+  font-size: 26rpx;
+  color: #FFFFFF;
+  background: rgba(239, 68, 68, 0.85);
+  padding: 10rpx 28rpx;
+  border-radius: 24rpx;
+}
+
+/* ====== 表单行 ====== */
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  min-height: 80rpx;
+}
+
+.form-divider {
+  height: 1rpx;
+  background: #F2F2F7;
+  margin: 0;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #1C1C1E;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #1C1C1E;
+}
+
+/* ====== 提交按钮 ====== */
+.submit-area {
+  padding: 20rpx 32rpx 40rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 24rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 28rpx rgba(79, 70, 229, 0.25);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:active {
+  opacity: 0.85;
+}
+
+.submit-btn[disabled] {
+  opacity: 0.6;
+}
+
+/* ====== 底部安全区 ====== */
+.safe-bottom {
+  height: 120rpx;
+  height: calc(120rpx + constant(safe-area-inset-bottom));
+  height: calc(120rpx + env(safe-area-inset-bottom));
+}

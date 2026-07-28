@@ -1,0 +1,299 @@
+/* ====== 个人主页 · Apple HIG 风格 ====== */
+
+.page {
+  min-height: 100vh;
+  background: #F5F5F5;
+  position: relative;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    background: #2C2C2E;
+  }
+}
+
+.page-scroll {
+  height: 100vh;
+}
+
+/* ====== 顶部用户信息区域 ====== */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 32rpx 40rpx;
+  background: #FFFFFF;
+  margin-bottom: 24rpx;
+}
+
+@media (prefers-color-scheme: dark) {
+  .header {
+    background: #1C1C1E;
+  }
+}
+
+.header-avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 64rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.header-avatar.placeholder {
+  background: #E5E5EA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-emoji {
+  font-size: 56rpx;
+}
+
+.header-nickname {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-bottom: 8rpx;
+}
+
+@media (prefers-color-scheme: dark) {
+  .header-nickname {
+    color: #FFFFFF;
+  }
+}
+
+.header-bio {
+  font-size: 28rpx;
+  color: #8E8E93;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ====== 功能模块卡片 ====== */
+.section {
+  margin: 0 32rpx 28rpx;
+}
+
+.section-body {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  .section-body {
+    background: #1C1C1E;
+  }
+}
+
+/* ====== 列表单元格 ====== */
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx;
+  min-height: 88rpx;
+  border-bottom: 1rpx solid #F2F2F7;
+  transition: background 0.15s;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cell {
+    border-bottom-color: #2C2C2E;
+  }
+}
+
+.cell:last-child {
+  border-bottom: none;
+}
+
+.cell:active {
+  background: #F2F2F7;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cell:active {
+    background: #2C2C2E;
+  }
+}
+
+.cell-left {
+  display: flex;
+  align-items: center;
+}
+
+.cell-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  width: 44rpx;
+  text-align: center;
+}
+
+.cell-label {
+  font-size: 30rpx;
+  color: #1C1C1E;
+  font-weight: 400;
+}
+
+@media (prefers-color-scheme: dark) {
+  .cell-label {
+    color: #FFFFFF;
+  }
+}
+
+.cell-arrow {
+  font-size: 36rpx;
+  color: #C7C7CC;
+  font-weight: 300;
+}
+
+/* ====== 退出登录 ====== */
+.logout-area {
+  padding: 20rpx 32rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 96rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #FF3B30;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.03);
+  transition: all 0.15s;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logout-btn {
+    background: #1C1C1E;
+  }
+}
+
+.logout-btn:active {
+  background: #FFEBEE;
+  transform: scale(0.99);
+}
+
+/* 底部留白 */
+.page-bottom-spacer {
+  height: 200rpx;
+}
+
+/* ====== 退出确认 Bottom Sheet ====== */
+.logout-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.logout-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2001;
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(32rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.25s ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logout-sheet {
+    background: #1C1C1E;
+  }
+}
+
+.logout-sheet.show {
+  transform: translateY(0);
+}
+
+.ls-handle {
+  width: 60rpx;
+  height: 6rpx;
+  background: #D1D1D6;
+  border-radius: 3rpx;
+  margin: 0 auto 28rpx;
+}
+
+.ls-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  text-align: center;
+  margin-bottom: 8rpx;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ls-title {
+    color: #FFFFFF;
+  }
+}
+
+.ls-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #8E8E93;
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.ls-btn {
+  width: 100%;
+  height: 96rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+  transition: all 0.15s;
+}
+
+.ls-btn:active {
+  transform: scale(0.98);
+}
+
+.ls-btn.danger {
+  background: #FF3B30;
+  color: #FFFFFF;
+}
+
+.ls-btn.danger:active {
+  background: #D32F2F;
+}
+
+.ls-btn.cancel {
+  background: #F2F2F7;
+  color: #3C3C43;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ls-btn.cancel {
+    background: #2C2C2E;
+    color: #FFFFFF;
+  }
+}
+
+.ls-btn.cancel:active {
+  background: #E5E5EA;
+}

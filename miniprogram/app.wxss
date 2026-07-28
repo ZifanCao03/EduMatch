@@ -1,0 +1,166 @@
+/* ====== 智配家教 · 教员端全局样式 ====== */
+
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #1a1a2e;
+  background-color: #f5f5f5;
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 按钮重置 */
+button {
+  padding: 0;
+  margin: 0;
+  background: none;
+  line-height: inherit;
+  font-size: inherit;
+  border: none;
+}
+button::after { border: none; }
+
+/* 滚动条隐藏 */
+::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ====== 通用组件样式 ====== */
+
+/* 渐变头部 */
+.gradient-header {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+  padding: 40rpx 32rpx 60rpx;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.gradient-header::after {
+  content: '';
+  position: absolute;
+  bottom: -40rpx;
+  left: -30rpx;
+  right: -30rpx;
+  height: 80rpx;
+  background: #f5f5f5;
+  border-radius: 50% 50% 0 0;
+}
+
+/* 区块 */
+.section {
+  padding: 24rpx 32rpx 0;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+.section-title .title-bar {
+  width: 6rpx;
+  height: 34rpx;
+  background: linear-gradient(180deg, #4f46e5, #a855f7);
+  border-radius: 4rpx;
+}
+.section-more {
+  font-size: 24rpx;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+/* 标签 */
+.tag {
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  display: inline-block;
+}
+.tag-loc { background: #fef3c7; color: #d97706; }
+.tag-time { background: #dbeafe; color: #2563eb; }
+.tag-req { background: #fce7f3; color: #db2777; }
+.tag-urgent { background: #fef2f2; color: #ef4444; }
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+}
+.empty-state .empty-icon {
+  font-size: 96rpx;
+  margin-bottom: 32rpx;
+}
+.empty-state .empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 32rpx;
+}
+
+/* 按钮 */
+.btn {
+  padding: 20rpx 40rpx;
+  border-radius: 24rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  transition: all 0.2s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(79, 70, 229, 0.3);
+}
+.btn-outline {
+  background: #fff;
+  color: #4f46e5;
+  border: 2rpx solid #4f46e5;
+}
+.btn-gray {
+  background: #f5f5f5;
+  color: #666;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 160rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 20rpx 40rpx;
+  border-radius: 48rpx;
+  font-size: 26rpx;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* 底部安全区 */
+.safe-bottom {
+  height: constant(safe-area-inset-bottom);
+  height: env(safe-area-inset-bottom);
+}

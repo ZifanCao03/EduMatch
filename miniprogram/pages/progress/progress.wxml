@@ -1,0 +1,159 @@
+<wxs module="util">
+  var getFiltered = function(list, tab) {
+    if (tab === 'all') return list
+    return list.filter(function(item) {
+      return item.status === tab
+    })
+  }
+
+  var getStatusLabel = function(status) {
+    var map = {
+      in_progress: '进行中',
+      completed: '已出单',
+      cancelled: '已取消'
+    }
+    return map[status] || '进行中'
+  }
+
+  var getStatusClass = function(status) {
+    var map = {
+      in_progress: 'status-in-progress',
+      completed: 'status-completed',
+      cancelled: 'status-cancelled'
+    }
+    return map[status] || 'status-in-progress'
+  }
+
+  var getStatusDesc = function(status) {
+    var map = {
+      in_progress: '中介已收到你的接单意向',
+      completed: '恭喜匹配成功！',
+      cancelled: '该订单已取消'
+    }
+    return map[status] || ''
+  }
+
+  module.exports = {
+    getFiltered: getFiltered,
+    getStatusLabel: getStatusLabel,
+    getStatusClass: getStatusClass,
+    getStatusDesc: getStatusDesc
+  }
+</wxs>
+
+<view class="page">
+  <!-- 顶部统计 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-num">{{stats.total}}</text>
+      <text class="stat-label">全部意向</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num accent-orange">{{stats.in_progress}}</text>
+      <text class="stat-label">进行中</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num accent-blue">{{stats.completed}}</text>
+      <text class="stat-label">已出单</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num accent-gray">{{stats.cancelled}}</text>
+      <text class="stat-label">已取消</text>
+    </view>
+  </view>
+
+  <!-- 分段控制器 -->
+  <view class="segment-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="segment-item {{activeTab === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTabSwitch"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 意向列表 -->
+  <scroll-view
+    class="intention-list"
+    scroll-y="true"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading && intentions.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:elif="{{!loading && util.getFiltered(intentions, activeTab).length === 0}}">
+      <view class="empty-icon-wrap">
+        <text class="empty-emoji">{{activeTab === 'matched' ? '🎉' : '📋'}}</text>
+      </view>
+      <text class="empty-title">
+        {{activeTab === 'all' ? '暂无任何进度' : (activeTab === 'in_progress' ? '暂无进行中的订单' : (activeTab === 'completed' ? '暂无已出单的订单' : '暂无已取消的订单'))}}
+      </text>
+      <text class="empty-desc">去接单大厅看看有没有合适的订单吧</text>
+    </view>
+
+    <!-- 进度卡片 -->
+    <view
+      wx:for="{{util.getFiltered(intentions, activeTab)}}"
+      wx:key="_id"
+      class="intention-card"
+    >
+      <!-- 状态指示条 -->
+      <view class="ic-status-bar {{util.getStatusClass(item.status)}}"></view>
+
+      <!-- 卡片内容 -->
+      <view class="ic-content">
+        <!-- 订单信息 -->
+        <view class="ic-header">
+          <text class="ic-order-id">订单 {{item.order_id}}</text>
+          <view class="ic-status-badge {{util.getStatusClass(item.status)}}">
+            {{util.getStatusLabel(item.status)}}
+          </view>
+        </view>
+
+        <!-- 状态描述 -->
+        <text class="ic-desc">{{util.getStatusDesc(item.status)}}</text>
+
+        <!-- 时间 -->
+        <view class="ic-time">
+          <text class="ic-time-icon">🕐</text>
+          <text>{{item.timeText}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="ic-actions">
+          <view
+            class="ic-btn outline"
+            data-item="{{item}}"
+            bindtap="onViewOrder"
+          >查看订单</view>
+          <view
+            wx:if="{{item.status === 'pending' || item.status === 'contacted'}}"
+            class="ic-btn primary"
+            data-item="{{item}}"
+            bindtap="onContactAgent"
+          >联系中介</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="list-bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 自定义底部导航栏 -->
+  <tab-bar active="progress" />
+</view>

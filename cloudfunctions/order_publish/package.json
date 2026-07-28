@@ -1,0 +1,9 @@
+{
+  "name": "order_publish",
+  "version": "1.0.0",
+  "description": "发布订单",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

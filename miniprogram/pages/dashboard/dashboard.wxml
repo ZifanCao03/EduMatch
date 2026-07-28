@@ -1,0 +1,244 @@
+<wxs module="util">
+  var getStatusLabel = function(status) {
+    var map = {
+      recruiting: '招募中',
+      in_progress: '进行中',
+      completed: '已完成',
+      cancelled: '已取消'
+    }
+    return map[status] || '未知'
+  }
+
+  var getStatusColor = function(status) {
+    var map = {
+      recruiting: '#FF9500',
+      in_progress: '#007AFF',
+      completed: '#34C759',
+      cancelled: '#8E8E93'
+    }
+    return map[status] || '#8E8E93'
+  }
+
+  var getStatusBg = function(status) {
+    var map = {
+      recruiting: '#FFF3E0',
+      in_progress: '#E3F2FD',
+      completed: '#E8F5E9',
+      cancelled: '#F2F2F7'
+    }
+    return map[status] || '#F2F2F7'
+  }
+
+  module.exports = {
+    getStatusLabel: getStatusLabel,
+    getStatusColor: getStatusColor,
+    getStatusBg: getStatusBg
+  }
+</wxs>
+
+<view class="page">
+  <!-- 顶部摘要 -->
+  <view class="summary-bar">
+    <view class="summary-item">
+      <text class="summary-num">{{stats.total}}</text>
+      <text class="summary-label">全部订单</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-num accent">{{stats.todayNew}}</text>
+      <text class="summary-label">今日新增</text>
+    </view>
+  </view>
+
+  <!-- 看板内容：可刷新滚动区 -->
+  <scroll-view
+    class="board-scroll"
+    scroll-y="true"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+  >
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading && stats.total === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载看板数据...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:elif="{{!loading && stats.total === 0}}">
+      <view class="empty-icon-wrap">
+        <text class="empty-emoji">📋</text>
+      </view>
+      <text class="empty-title">暂无订单</text>
+      <text class="empty-desc">发布第一个订单，开始匹配学生</text>
+    </view>
+
+    <!-- 三列看板 -->
+    <view class="board-columns" wx:else>
+      <view
+        wx:for="{{columns}}"
+        wx:for-item="col"
+        wx:key="key"
+        class="board-column"
+      >
+        <!-- 列头 -->
+        <view class="column-header" style="border-bottom-color: {{col.color}}">
+          <view class="column-title-row">
+            <view class="column-dot" style="background: {{col.color}}"></view>
+            <text class="column-title">{{col.label}}</text>
+          </view>
+          <view class="column-count-badge" style="background: {{col.bg}}; color: {{col.color}}">
+            {{col.count}}
+          </view>
+        </view>
+
+        <!-- 列内订单卡片 -->
+        <view
+          wx:for="{{ordersMap[col.key]}}"
+          wx:for-item="order"
+          wx:key="_id"
+          class="kanban-card"
+          data-order="{{order}}"
+          data-column="{{col.key}}"
+          bindtap="onOrderTap"
+        >
+          <!-- 编号 & 科目 & 年级 -->
+          <view class="kc-header">
+            <text class="kc-no" wx:if="{{order.orderNumber}}">{{order.orderNumber}}</text>
+            <text class="kc-subject">{{order.subject}}</text>
+            <text class="kc-grade">{{order.grade}}</text>
+          </view>
+
+          <!-- 地址 -->
+          <view class="kc-row" wx:if="{{order.address_detail}}">
+            <text class="kc-icon">📍</text>
+            <text class="kc-text">{{order.address_detail}}</text>
+          </view>
+
+          <!-- 价格 -->
+          <view class="kc-row">
+            <text class="kc-icon">💰</text>
+            <text class="kc-price">¥{{order.price_min}}~{{order.price_max}}/h</text>
+          </view>
+
+          <!-- 频率 & 时长 -->
+          <view class="kc-row" wx:if="{{order.frequency || order.duration}}">
+            <text class="kc-icon">⏰</text>
+            <text class="kc-text">{{order.frequency}} · {{order.duration}}</text>
+          </view>
+
+          <!-- 底部：时间 -->
+          <view class="kc-footer">
+            <text class="kc-time">{{order.timeText}}</text>
+          </view>
+        </view>
+
+        <!-- 列内空状态 -->
+        <view class="column-empty" wx:if="{{ordersMap[col.key].length === 0}}">
+          <text class="column-empty-text">{{col.emptyText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="list-bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- ====== 订单详情弹窗 ====== -->
+  <view class="detail-overlay {{showDetail ? 'visible' : ''}}" bindtap="onCloseDetail">
+    <view class="detail-sheet {{showDetail ? 'visible' : ''}}" catchtap="stopPropagation">
+      <!-- 拖拽指示条 -->
+      <view class="sheet-handle"></view>
+
+      <!-- 订单基本信息 -->
+      <view class="detail-header">
+        <text class="detail-no" wx:if="{{detailOrder.orderNumber}}">#{{detailOrder.orderNumber}}</text>
+        <text class="detail-subject">{{detailOrder.subject}}</text>
+        <text class="detail-grade">{{detailOrder.grade}}</text>
+      </view>
+
+      <view class="detail-body">
+        <!-- 地址 -->
+        <view class="detail-row">
+          <text class="detail-label">上课地址</text>
+          <text class="detail-value">{{detailOrder.address_detail || '未填写'}}</text>
+        </view>
+
+        <!-- 价格 -->
+        <view class="detail-row">
+          <text class="detail-label">课时费</text>
+          <text class="detail-value price">¥{{detailOrder.price_min}} ~ ¥{{detailOrder.price_max}}/小时</text>
+        </view>
+
+        <!-- 频率 -->
+        <view class="detail-row" wx:if="{{detailOrder.frequency}}">
+          <text class="detail-label">上课频率</text>
+          <text class="detail-value">{{detailOrder.frequency}}</text>
+        </view>
+
+        <!-- 时长 -->
+        <view class="detail-row" wx:if="{{detailOrder.duration}}">
+          <text class="detail-label">每次时长</text>
+          <text class="detail-value">{{detailOrder.duration}}</text>
+        </view>
+
+        <!-- 备注 -->
+        <view class="detail-row" wx:if="{{detailOrder.remark}}">
+          <text class="detail-label">备注</text>
+          <text class="detail-value">{{detailOrder.remark}}</text>
+        </view>
+
+        <!-- 发布时间 -->
+        <view class="detail-row">
+          <text class="detail-label">发布时间</text>
+          <text class="detail-value">{{detailOrder.timeText}}</text>
+        </view>
+      </view>
+
+      <!-- 状态流转操作 -->
+      <view class="detail-actions">
+        <text class="actions-label">更新状态</text>
+        <view class="actions-row">
+          <view
+            wx:if="{{currentColumn !== 'recruiting'}}"
+            class="action-chip recruiting"
+            data-status="recruiting"
+            bindtap="onChangeStatus"
+          >移至招募中</view>
+          <view
+            wx:if="{{currentColumn !== 'in_progress'}}"
+            class="action-chip in_progress"
+            data-status="in_progress"
+            bindtap="onChangeStatus"
+          >移至进行中</view>
+          <view
+            wx:if="{{currentColumn !== 'completed'}}"
+            class="action-chip completed"
+            data-status="completed"
+            bindtap="onChangeStatus"
+          >移至已完成</view>
+        </view>
+      </view>
+
+      <!-- 底部操作：编辑 & 删除 -->
+      <view class="detail-danger">
+        <view class="danger-actions-row">
+          <view class="action-edit" bindtap="onEditFromSheet">
+            <text>编辑</text>
+          </view>
+          <view class="action-delete" bindtap="onDeleteOrder">
+            <text>删除此订单</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部安全区 -->
+      <view class="detail-safe"></view>
+    </view>
+  </view>
+
+  <!-- 自定义底部导航栏 -->
+  <tab-bar active="dashboard" />
+</view>

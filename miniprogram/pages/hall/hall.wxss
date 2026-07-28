@@ -1,0 +1,312 @@
+/* ====== 接单大厅 · Apple HIG ====== */
+.page {
+  min-height: 100vh;
+  background: #F2F2F7;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== 头部 ====== */
+.header {
+  padding: 36rpx 32rpx 24rpx;
+}
+
+.greeting {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1C1C1E;
+  margin-bottom: 6rpx;
+  letter-spacing: -0.3rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #8E8E93;
+  font-weight: 400;
+}
+
+/* ====== 筛选条 ====== */
+.filter-bar {
+  padding: 0 32rpx 20rpx;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.filter-chip {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 14rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #3C3C43;
+  font-weight: 500;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.04);
+  transition: all 0.2s;
+}
+
+.filter-chip:active {
+  background: #F2F2F7;
+}
+
+.filter-chip.active {
+  background: #007AFF;
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(0,122,255,0.25);
+}
+
+/* ====== 订单列表 ====== */
+.order-list {
+  flex: 1;
+  padding: 0 32rpx;
+}
+
+/* 加载中 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #E5E5EA;
+  border-top-color: #007AFF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #8E8E93;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: #F2F2F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.empty-emoji {
+  font-size: 56rpx;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #8E8E93;
+}
+
+/* ====== 订单卡片 ====== */
+.order-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  transition: all 0.15s;
+}
+
+.order-card:active {
+  background: #F9F9FB;
+  transform: scale(0.99);
+}
+
+/* 卡片头部 */
+.oc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.oc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+/* 统一标签基类 */
+.oc-badge {
+  padding: 8rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 科目标签色板 */
+.oc-badge-subject.sbj-0 {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.oc-badge-subject.sbj-1 {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+.oc-badge-subject.sbj-2 {
+  background: #FFF3E0;
+  color: #E65100;
+}
+
+.oc-badge-subject.sbj-3 {
+  background: #F3E5F5;
+  color: #7B1FA2;
+}
+
+.oc-badge-subject.sbj-4 {
+  background: #E0F2F1;
+  color: #00695C;
+}
+
+.oc-badge-subject.sbj-5 {
+  background: #FCE4EC;
+  color: #C62828;
+}
+
+/* 年级标签色板 */
+.oc-badge-grade.grade-primary {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.oc-badge-grade.grade-junior {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+.oc-badge-grade.grade-senior {
+  background: #FFF3E0;
+  color: #E65100;
+}
+
+.oc-badge-grade.grade-college {
+  background: #F3E5F5;
+  color: #7B1FA2;
+}
+
+.oc-badge-grade.grade-default {
+  background: #F2F2F7;
+  color: #8E8E93;
+}
+
+.oc-time {
+  font-size: 24rpx;
+  color: #C7C7CC;
+}
+
+/* 卡片主体 */
+.oc-body {
+  margin-bottom: 20rpx;
+}
+
+.oc-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.oc-row:last-child {
+  margin-bottom: 0;
+}
+
+.oc-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+.oc-text {
+  font-size: 26rpx;
+  color: #3C3C43;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oc-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FF6B35;
+}
+
+.oc-unit {
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #8E8E93;
+  margin-left: 4rpx;
+}
+
+/* 卡片底部 */
+.oc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F2F2F7;
+}
+
+.oc-status {
+  font-size: 24rpx;
+  font-weight: 500;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx;
+}
+
+.oc-status.recruiting {
+  background: #FFF3E0;
+  color: #E65100;
+}
+
+.oc-action {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #007AFF;
+  font-weight: 500;
+}
+
+.oc-arrow {
+  font-size: 32rpx;
+  margin-left: 2rpx;
+}
+
+/* 底部留白 */
+.list-bottom-spacer {
+  height: 160rpx;
+}

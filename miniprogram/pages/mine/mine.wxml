@@ -1,0 +1,73 @@
+<view class="page">
+  <scroll-view class="page-scroll" scroll-y="true" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <!-- ====== 顶部用户信息区域 ====== -->
+    <view class="header">
+      <image
+        wx:if="{{avatarUrl}}"
+        class="header-avatar"
+        src="{{avatarUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="header-avatar placeholder">
+        <text class="placeholder-emoji">😶</text>
+      </view>
+      <text class="header-nickname">{{nickName}}</text>
+      <text class="header-bio" wx:if="{{bio}}">{{bio}}</text>
+    </view>
+
+    <!-- ====== 功能模块卡片 ====== -->
+    <view class="section">
+      <view class="section-body">
+        <!-- 模块一：个人信息编辑 -->
+        <view class="cell" bindtap="onEditProfile">
+          <view class="cell-left">
+            <text class="cell-icon">👤</text>
+            <text class="cell-label">个人信息</text>
+          </view>
+          <text class="cell-arrow">›</text>
+        </view>
+
+        <!-- 模块二：个人反馈 -->
+        <view class="cell" bindtap="onFeedback">
+          <view class="cell-left">
+            <text class="cell-icon">💬</text>
+            <text class="cell-label">个人反馈</text>
+          </view>
+          <text class="cell-arrow">›</text>
+        </view>
+
+        <!-- 模块三：关于我们 -->
+        <view class="cell" bindtap="onAbout">
+          <view class="cell-left">
+            <text class="cell-icon">ℹ️</text>
+            <text class="cell-label">关于我们</text>
+          </view>
+          <text class="cell-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 退出登录 ====== -->
+    <view class="logout-area">
+      <view class="logout-btn" bindtap="onShowLogout">
+        <text>退出登录</text>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="page-bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 自定义底部导航栏 -->
+  <tab-bar active="mine" />
+
+  <!-- ====== 退出确认 Bottom Sheet ====== -->
+  <view class="logout-mask" wx:if="{{showLogoutSheet}}" catchtap="onHideLogout"></view>
+  <view class="logout-sheet {{showLogoutSheet ? 'show' : ''}}">
+    <view class="ls-handle"></view>
+    <text class="ls-title">确认退出登录？</text>
+    <text class="ls-desc">退出后需要重新授权登录</text>
+    <view class="ls-btn danger" bindtap="onConfirmLogout">退出登录</view>
+    <view class="ls-btn cancel" bindtap="onHideLogout">取消</view>
+  </view>
+</view>

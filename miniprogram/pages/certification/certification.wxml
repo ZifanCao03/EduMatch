@@ -1,0 +1,113 @@
+<!-- ====== 认证中心 ====== -->
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-left" bindtap="onBack"><text class="nav-back-icon">‹</text></view>
+      <text class="nav-title">认证中心</text>
+    </view>
+  </view>
+
+  <scroll-view class="page-body" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- ====== 状态卡片 ====== -->
+    <view class="status-card status-{{certStatus}}">
+      <view class="status-icon-wrap">
+        <text class="status-icon">{{certStatus === 'approved' ? '✓' : certStatus === 'pending' ? '⏳' : certStatus === 'rejected' ? '✕' : '🔒'}}</text>
+      </view>
+      <text class="status-title">
+        {{certStatus === 'approved' ? '已认证' : certStatus === 'pending' ? '审核中' : certStatus === 'rejected' ? '审核失败' : '未认证'}}
+      </text>
+      <text class="status-desc">
+        {{certStatus === 'approved' ? '您的身份认证已通过' : certStatus === 'pending' ? '认证材料已提交，请等待管理员审核' : certStatus === 'rejected' ? '认证未通过，请重新提交材料' : '上传资质证明以完成身份认证'}}
+      </text>
+      <view class="status-bar" wx:if="{{certStatus === 'pending'}}">
+        <view class="bar-step active"><text>提交</text></view>
+        <view class="bar-line active"></view>
+        <view class="bar-step active"><text>审核中</text></view>
+        <view class="bar-line"></view>
+        <view class="bar-step"><text>完成</text></view>
+      </view>
+    </view>
+
+    <!-- ====== 学生证认证（必须） ====== -->
+    <view class="section">
+      <view class="section-title">
+        <text class="title-dot required">●</text>
+        <text>学生证认证</text>
+        <text class="title-tag">必须</text>
+      </view>
+
+      <!-- 学生证照片 -->
+      <view class="card">
+        <view class="card-label">学生证照片（正面）</view>
+        <view class="upload-area" bindtap="onUploadStudentCard" wx:if="{{!studentCardImg}}">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传学生证正面照</text>
+          <text class="upload-hint">支持 jpg/png，确保信息清晰可见</text>
+        </view>
+        <view class="preview-area" wx:else>
+          <image class="preview-img" src="{{studentCardImg}}" mode="aspectFill" />
+          <view class="preview-mask" bindtap="onRemoveStudentCard">
+            <text class="preview-del">✕ 删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 学校 -->
+      <view class="card">
+        <view class="form-item">
+          <text class="form-label">学校</text>
+          <input class="form-input" placeholder="请输入学校名称" value="{{school}}" bindinput="onSchoolInput" maxlength="30" placeholder-style="color:#C7C7CC;" />
+        </view>
+        <view class="form-divider"></view>
+        <view class="form-item">
+          <text class="form-label">专业</text>
+          <input class="form-input" placeholder="请输入专业名称" value="{{major}}" bindinput="onMajorInput" maxlength="30" placeholder-style="color:#C7C7CC;" />
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 教师资格证认证（可选） ====== -->
+    <view class="section">
+      <view class="section-title">
+        <text class="title-dot">●</text>
+        <text>教师资格证认证</text>
+        <text class="title-tag optional">可选</text>
+      </view>
+
+      <!-- 教师资格证照片 -->
+      <view class="card">
+        <view class="card-label">教师资格证照片</view>
+        <view class="upload-area" bindtap="onUploadTeacherCert" wx:if="{{!teacherCertImg}}">
+          <text class="upload-icon">📄</text>
+          <text class="upload-text">点击上传教师资格证照片</text>
+          <text class="upload-hint">支持 jpg/png</text>
+        </view>
+        <view class="preview-area" wx:else>
+          <image class="preview-img" src="{{teacherCertImg}}" mode="aspectFill" />
+          <view class="preview-mask" bindtap="onRemoveTeacherCert">
+            <text class="preview-del">✕ 删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 证书编号 -->
+      <view class="card" wx:if="{{teacherCertImg}}">
+        <view class="form-item">
+          <text class="form-label">证书编号</text>
+          <input class="form-input" placeholder="请输入证书编号" value="{{certNumber}}" bindinput="onCertNumberInput" maxlength="30" placeholder-style="color:#C7C7CC;" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-area" wx:if="{{certStatus !== 'pending'}}">
+      <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">
+        {{certStatus === 'rejected' ? '重新提交' : '提交认证'}}
+      </button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

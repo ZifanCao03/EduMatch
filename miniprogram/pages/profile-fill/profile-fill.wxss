@@ -1,0 +1,639 @@
+/* Apple 风格 — Settings.app 表单风格 */
+.page {
+  padding: 0 32rpx 120rpx;
+  background: #F2F2F7;
+  min-height: 100vh;
+}
+
+/* 顶部提示 */
+.top-notice {
+  background: #FFF9E6;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin: 24rpx 0 20rpx;
+}
+
+.top-notice text {
+  font-size: 26rpx;
+  color: #B8860B;
+  line-height: 1.5;
+}
+
+/* 分组 */
+.group {
+  margin-bottom: 32rpx;
+}
+
+.group-title {
+  font-size: 26rpx;
+  color: #8E8E93;
+  text-transform: uppercase;
+  padding: 0 8rpx 12rpx;
+  letter-spacing: 1rpx;
+  font-weight: 500;
+}
+
+.group-body {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.03);
+}
+
+/* 字段行 */
+.field {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid #F2F2F7;
+  min-height: 88rpx;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field-col {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.field-label {
+  font-size: 30rpx;
+  color: #1C1C1E;
+  width: 180rpx;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+
+.field-col .field-label {
+  width: auto;
+  margin-bottom: 16rpx;
+}
+
+.required {
+  color: #FF3B30;
+}
+
+.field-input {
+  flex: 1;
+  text-align: right;
+  font-size: 30rpx;
+  color: #1C1C1E;
+}
+
+.field-col .field-input {
+  text-align: left;
+  width: 100%;
+}
+
+.field-value {
+  flex: 1;
+  text-align: right;
+  font-size: 30rpx;
+  color: #1C1C1E;
+}
+
+.field-value.placeholder {
+  color: #C7C7CC;
+}
+
+.field-with-unit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.field-with-unit .field-input {
+  width: 120rpx;
+  flex: none;
+}
+
+.unit {
+  font-size: 26rpx;
+  color: #8E8E93;
+  margin-left: 8rpx;
+}
+
+/* 头像 */
+.field-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+  margin-left: auto;
+}
+
+.field-avatar.placeholder {
+  background: #E5E5EA;
+}
+
+/* 标签选择 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  width: 100%;
+}
+
+.tag {
+  padding: 14rpx 28rpx;
+  background: #F2F2F7;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  color: #3C3C43;
+  transition: all 0.15s;
+}
+
+.tag.active {
+  background: #007AFF;
+  color: #FFFFFF;
+}
+
+.custom-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.tag.custom {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.remove {
+  font-size: 34rpx;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* ====== 授课卡片 ====== */
+.teaching-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.03);
+}
+
+.tc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  margin-bottom: 20rpx;
+  border-bottom: 1rpx solid #F2F2F7;
+}
+
+.tc-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+}
+
+.tc-del {
+  font-size: 26rpx;
+  color: #FF3B30;
+}
+
+/* 卡片内每行 */
+.tc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72rpx;
+  padding: 12rpx 0;
+}
+
+.tc-row-col {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tc-label {
+  font-size: 28rpx;
+  color: #8E8E93;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+.tc-row-col .tc-label {
+  margin-bottom: 14rpx;
+  margin-right: 0;
+}
+
+/* 年级 picker */
+.tc-picker {
+  font-size: 28rpx;
+  color: #1C1C1E;
+  display: flex;
+  align-items: center;
+}
+
+.tc-picker.placeholder {
+  color: #C7C7CC;
+}
+
+.tc-picker-arrow {
+  font-size: 36rpx;
+  color: #C7C7CC;
+  margin-left: 4rpx;
+}
+
+/* 科目 tags */
+.tc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.tc-tag {
+  padding: 10rpx 22rpx;
+  background: #F2F2F7;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: #3C3C43;
+  transition: all 0.15s;
+}
+
+.tc-tag.active {
+  background: #007AFF;
+  color: #FFFFFF;
+}
+
+/* 科目触发区 */
+.tc-subjects-trigger {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+}
+
+.tc-subjects-trigger .tc-tags {
+  flex: 1;
+}
+
+.tc-placeholder {
+  flex: 1;
+  font-size: 28rpx;
+  color: #C7C7CC;
+}
+
+/* ====== 科目弹窗（Bottom Sheet） ====== */
+.subject-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 70vh;
+  background: #FFFFFF;
+  border-radius: 24rpx 24rpx 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.ms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid #F2F2F7;
+  flex-shrink: 0;
+}
+
+.ms-cancel {
+  font-size: 30rpx;
+  color: #8E8E93;
+}
+
+.ms-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+}
+
+.ms-confirm {
+  font-size: 30rpx;
+  color: #007AFF;
+  font-weight: 600;
+}
+
+/* 弹窗选项列表 */
+.ms-body {
+  padding: 16rpx 32rpx;
+  overflow-y: auto;
+}
+
+.ms-option {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F8F8F8;
+  font-size: 30rpx;
+  color: #1C1C1E;
+}
+
+.ms-checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid #C7C7CC;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.ms-option.checked .ms-checkbox {
+  background: #007AFF;
+  border-color: #007AFF;
+  color: #FFFFFF;
+}
+
+/* 自定义科目标签（弹窗内） */
+.ms-custom-tags {
+  padding: 16rpx 32rpx;
+  border-top: 1rpx solid #F2F2F7;
+}
+
+.ms-custom-label {
+  font-size: 24rpx;
+  color: #8E8E93;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+/* 自定义科目输入对话框 */
+.custom-dialog-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 24rpx 24rpx 0 0;
+}
+
+.custom-dialog-card {
+  width: 560rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx 28rpx;
+  box-shadow: 0 16rpx 48rpx rgba(0,0,0,0.15);
+}
+
+.cd-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  display: block;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.cd-input {
+  width: 100%;
+  height: 88rpx;
+  background: #F2F2F7;
+  border-radius: 14rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+  margin-bottom: 28rpx;
+}
+
+.cd-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.cd-btn {
+  flex: 1;
+  height: 88rpx;
+  font-size: 30rpx;
+  border-radius: 14rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 88rpx;
+}
+
+.cd-btn::after {
+  border: none;
+}
+
+.cd-btn.cancel {
+  background: #F2F2F7;
+  color: #8E8E93;
+}
+
+.cd-btn.confirm {
+  background: #007AFF;
+  color: #FFFFFF;
+}
+
+.custom-tag {
+  margin-bottom: 0;
+}
+
+/* 通勤时间 */
+.tc-rate-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.tc-rate-input {
+  width: 120rpx;
+  text-align: right;
+  font-size: 28rpx;
+  color: #1C1C1E;
+}
+
+.tc-unit {
+  font-size: 26rpx;
+  color: #8E8E93;
+  margin-left: 8rpx;
+}
+
+/* 添加按钮 */
+.teaching-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx;
+  border-radius: 20rpx;
+  border: 2rpx dashed #C7C7CC;
+  font-size: 28rpx;
+  color: #007AFF;
+  background: transparent;
+  transition: all 0.15s;
+}
+
+.teaching-add:active {
+  background: #F2F2F7;
+}
+
+.add-icon {
+  font-size: 36rpx;
+  margin-right: 8rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* 添加 */
+.add-row {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  width: 100%;
+  align-items: center;
+}
+
+.add-input {
+  flex: 1;
+  height: 68rpx;
+  background: #F2F2F7;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}
+
+.add-btn {
+  width: auto;
+  padding: 0 28rpx;
+  height: 68rpx;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  background: #007AFF;
+  color: #FFFFFF;
+  border: none;
+  line-height: 68rpx;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.add-link {
+  font-size: 26rpx;
+  color: #007AFF;
+  margin-top: 16rpx;
+}
+
+/* 位置 */
+.location-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  width: 100%;
+  margin-top: 4rpx;
+}
+
+.loc-icon {
+  font-size: 36rpx;
+}
+
+.loc-info {
+  flex: 1;
+}
+
+.loc-name {
+  display: block;
+  font-size: 28rpx;
+  color: #1C1C1E;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.loc-addr {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+.loc-change {
+  font-size: 26rpx;
+  color: #007AFF;
+  flex-shrink: 0;
+}
+
+.location-empty {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 4rpx;
+}
+
+.loc-placeholder {
+  font-size: 30rpx;
+  color: #C7C7CC;
+}
+
+.loc-arrow {
+  font-size: 40rpx;
+  color: #C7C7CC;
+}
+
+/* 提交 */
+.submit-wrap {
+  padding: 20rpx 0 60rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 100rpx;
+  background: #007AFF;
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,122,255,0.25);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:active {
+  background: #0062CC;
+  transform: scale(0.98);
+}
+
+.submit-btn[disabled] {
+  background: #C7C7CC;
+  box-shadow: none;
+}

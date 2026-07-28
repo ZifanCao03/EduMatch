@@ -1,0 +1,87 @@
+<wxs module="util">
+  var typeConfig = {
+    success:  { color: '#34C759', bg: '#E8F8ED', icon: '✓',  label: '报名成功' },
+    info:     { color: '#AF52DE', bg: '#F3E8FF', icon: '💡', label: '智能推荐' },
+    warning:  { color: '#FF9500', bg: '#FFF3E0', icon: '📝', label: '试讲反馈' },
+    system:   { color: '#8E8E93', bg: '#F2F2F7', icon: '🔔', label: '系统通知' },
+    message:  { color: '#007AFF', bg: '#E3F2FD', icon: '💬', label: '中介留言' }
+  }
+
+  var getConfig = function(type) {
+    return typeConfig[type] || typeConfig.system
+  }
+
+  module.exports = {
+    getConfig: getConfig,
+    typeConfig: typeConfig
+  }
+</wxs>
+
+<view class="page">
+  <!-- 自定义顶部导航 -->
+  <view class="nav-bar">
+    <text class="nav-title">消息</text>
+  </view>
+
+  <!-- 内容滚动区域 -->
+  <scroll-view
+    class="page-scroll"
+    scroll-y="true"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <!-- 加载中 -->
+    <view class="loading-state" wx:if="{{loading && notifications.length === 0}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载消息中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:elif="{{!loading && notifications.length === 0}}">
+      <view class="empty-icon-wrap">
+        <text class="empty-emoji">📭</text>
+      </view>
+      <text class="empty-title">暂无消息</text>
+      <text class="empty-desc">当有新的通知时，会在这里显示</text>
+    </view>
+
+    <!-- 通知列表 -->
+    <view class="notify-list" wx:else>
+      <view
+        wx:for="{{notifications}}"
+        wx:key="_id"
+        class="notify-card {{item.read ? '' : 'unread'}}"
+        data-index="{{index}}"
+        bindtap="onTapNotify"
+      >
+        <!-- 左侧彩色图标圆 -->
+        <view class="notify-icon-circle" style="background: {{util.getConfig(item.type).bg}}">
+          <view class="notify-icon-inner" style="background: {{util.getConfig(item.type).color}}">
+            <text class="notify-icon-emoji">{{util.getConfig(item.type).icon}}</text>
+          </view>
+        </view>
+
+        <!-- 中间文本区域 -->
+        <view class="notify-body">
+          <view class="notify-top-row">
+            <text class="notify-title">{{item.title}}</text>
+          </view>
+          <text class="notify-desc">{{item.content}}</text>
+          <text class="notify-time">{{item.timeText}}</text>
+        </view>
+
+        <!-- 右侧未读红点 -->
+        <view class="notify-dot" wx:if="{{!item.read}}"></view>
+      </view>
+
+      <!-- 底部占位 -->
+      <view class="list-bottom-spacer"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 自定义底部导航栏 -->
+  <tab-bar active="messages" />
+</view>

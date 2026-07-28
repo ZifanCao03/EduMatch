@@ -1,0 +1,247 @@
+<view class="page">
+  <!-- 顶部提示 -->
+  <view class="top-notice">
+    <text>请完善以下信息，帮助系统精准匹配订单</text>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="group">
+    <view class="group-title">基本信息</view>
+    <view class="group-body">
+      <view class="field">
+        <text class="field-label">头像</text>
+        <image class="field-avatar" src="{{avatarUrl}}" mode="aspectFill" wx:if="{{avatarUrl}}"/>
+        <view class="field-avatar placeholder" wx:else></view>
+      </view>
+      <view class="field">
+        <text class="field-label">昵称</text>
+        <input
+          class="field-input"
+          placeholder="请输入昵称"
+          value="{{form.nickname}}"
+          bindinput="onInput"
+          data-field="nickname"
+          maxlength="20"
+          placeholder-style="color:#C7C7CC"
+        />
+      </view>
+      <view class="field">
+        <text class="field-label">手机号</text>
+        <input
+          class="field-input"
+          type="number"
+          placeholder="方便对方联系"
+          value="{{form.phone}}"
+          bindinput="onInput"
+          data-field="phone"
+          maxlength="11"
+          placeholder-style="color:#C7C7CC"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 授课信息 -->
+  <view class="group">
+    <view class="group-title">授课信息</view>
+
+    <view
+      wx:for="{{teachingList}}"
+      wx:for-item="teach"
+      wx:for-index="ti"
+      wx:key="ti"
+      class="teaching-card"
+    >
+      <view class="tc-header">
+        <text class="tc-title">授课信息 {{ti + 1}}</text>
+        <text
+          class="tc-del"
+          bindtap="onDeleteTeaching"
+          data-ti="{{ti}}"
+          wx:if="{{teachingList.length > 1}}"
+        >删除</text>
+      </view>
+
+      <!-- 年级 -->
+      <view class="tc-row">
+        <text class="tc-label">可教年级<text class="required">*</text></text>
+        <picker
+          mode="selector"
+          range="{{gradeOptions}}"
+          bindchange="onTeachingGradeChange"
+          data-ti="{{ti}}"
+        >
+          <view class="tc-picker {{teach.grade ? '' : 'placeholder'}}">
+            {{teach.grade || '请选择'}}
+            <text class="tc-picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 科目（弹窗多选） -->
+      <view class="tc-row tc-row-col">
+        <text class="tc-label">可教科目<text class="required">*</text></text>
+        <view class="tc-subjects-trigger" bindtap="onOpenSubjectPicker" data-ti="{{ti}}">
+          <view wx:if="{{teach.subjects.length}}" class="tc-tags">
+            <text
+              wx:for="{{teach.subjects}}"
+              wx:key="*this"
+              class="tc-tag active"
+            >{{item}}</text>
+          </view>
+          <text wx:else class="tc-placeholder">请选择科目</text>
+          <text class="tc-picker-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 期望时薪 -->
+      <view class="tc-row">
+        <text class="tc-label">期望时薪<text class="required">*</text></text>
+        <view class="tc-rate-wrap">
+          <input
+            class="tc-rate-input"
+            type="digit"
+            placeholder="80"
+            value="{{teach.hourlyRate}}"
+            bindinput="onTeachingRateInput"
+            data-ti="{{ti}}"
+            placeholder-style="color:#C7C7CC"
+          />
+          <text class="tc-unit">元/小时</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加 -->
+    <view class="teaching-add" bindtap="onAddTeaching">
+      <text class="add-icon">+</text>
+      <text>添加授课信息</text>
+    </view>
+  </view>
+
+  <!-- 其他条件 -->
+  <view class="group">
+    <view class="group-title">其他条件</view>
+    <view class="group-body">
+      <view class="field">
+        <text class="field-label">通勤时间</text>
+        <view class="field-with-unit">
+          <input
+            class="field-input"
+            type="digit"
+            placeholder="30"
+            value="{{form.commute_minutes}}"
+            bindinput="onInput"
+            data-field="commute_minutes"
+            placeholder-style="color:#C7C7CC"
+          />
+          <text class="unit">分钟</text>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">服务范围</text>
+        <picker
+          mode="region"
+          bindchange="onRegionChange"
+          value="{{form.service_area}}"
+        >
+          <view class="field-value {{form.service_area.length ? '' : 'placeholder'}}">
+            {{form.service_area.length ? form.service_area.join('  ') : '请选择省市'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前位置 -->
+  <view class="group">
+    <view class="group-title">位置信息</view>
+    <view class="group-body">
+      <view class="field field-col" bindtap="chooseLocation">
+        <text class="field-label">当前位置</text>
+        <view class="location-preview" wx:if="{{location.address}}">
+          <text class="loc-icon">📍</text>
+          <view class="loc-info">
+            <text class="loc-name">{{location.name}}</text>
+            <text class="loc-addr">{{location.address}}</text>
+          </view>
+          <text class="loc-change">更改</text>
+        </view>
+        <view class="location-empty" wx:else>
+          <text class="loc-placeholder">点击选择当前位置</text>
+          <text class="loc-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <view class="submit-wrap">
+    <button class="submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">
+      {{editMode ? '保存修改' : '完成'}}
+    </button>
+  </view>
+</view>
+
+<!-- ====== 科目多选弹窗 ====== -->
+<view class="subject-modal" wx:if="{{showSubjectPicker}}">
+  <view class="modal-mask" catchtap="onCloseSubjectPicker"></view>
+  <view class="modal-sheet">
+    <!-- 弹窗头 -->
+    <view class="ms-header">
+      <text class="ms-cancel" bindtap="onCloseSubjectPicker">取消</text>
+      <text class="ms-title">可教科目</text>
+      <text class="ms-confirm" bindtap="onConfirmSubjects">确定</text>
+    </view>
+
+    <!-- 预设科目列表 -->
+    <view class="ms-body">
+      <view
+        wx:for="{{subjectOptions}}"
+        wx:key="*this"
+        class="ms-option {{tempSubjects.indexOf(item) > -1 ? 'checked' : ''}}"
+        bindtap="onTempSubjectToggle"
+        data-subject="{{item}}"
+      >
+        <view class="ms-checkbox">
+          <text>✓</text>
+        </view>
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 已添加的自定义科目标签 -->
+    <view class="ms-custom-tags" wx:if="{{customSubjectsInTemp.length}}">
+      <text class="ms-custom-label">自定义科目：</text>
+      <view class="tc-tags">
+        <text
+          wx:for="{{customSubjectsInTemp}}"
+          wx:key="*this"
+          class="tc-tag active custom-tag"
+          bindtap="onRemoveCustomSubjectTemp"
+          data-subject="{{item}}"
+        >{{item}} ✕</text>
+      </view>
+    </view>
+
+    <!-- 自定义科目输入对话框 -->
+    <view class="custom-dialog-overlay" wx:if="{{showCustomDialog}}" catchtap="onCancelCustomDialog">
+      <view class="custom-dialog-card" catchtap="">
+        <text class="cd-title">请输入自定义科目</text>
+        <input
+          class="cd-input"
+          placeholder="科目名称"
+          value="{{customDialogValue}}"
+          bindinput="onCustomDialogInput"
+          maxlength="10"
+          focus="{{true}}"
+          placeholder-style="color:#C7C7CC"
+        />
+        <view class="cd-actions">
+          <button class="cd-btn cancel" bindtap="onCancelCustomDialog">取消</button>
+          <button class="cd-btn confirm" bindtap="onConfirmCustomDialog">确认</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

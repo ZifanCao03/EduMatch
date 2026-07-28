@@ -1,0 +1,123 @@
+<view class="page">
+
+  <!-- ====== 隐私政策详情模式 ====== -->
+  <block wx:if="{{privacyMode === 'detail'}}">
+    <view class="privacy-detail-page">
+      <view class="privacy-detail-header">
+        <text class="privacy-detail-back" bindtap="onBack">返回</text>
+        <text class="privacy-detail-title">智配家教隐私政策</text>
+      </view>
+      <scroll-view class="privacy-detail-body" scroll-y="true">
+        <text class="privacy-detail-text">
+智配家教隐私政策
+更新日期：2026年7月26日
+
+一、我们收集的信息
+1. 手机号码：当你使用微信手机号一键登录时，我们会获取你的手机号码，用于账号创建和身份识别。
+2. 个人资料：你主动填写的昵称、头像、学校、专业、年级等信息，用于生成个人画像。
+3. 位置信息：你选择的服务区域和常驻地址，用于匹配附近的家长订单。
+4. 订单数据：你的报名记录、授课记录、评价记录等，用于服务履行。
+
+二、信息的使用
+1. 为你推荐合适的家教订单，计算匹配度。
+2. 向家长（中介端）展示你的基本画像，促成教学对接。
+3. 发送订单状态变更、新订单匹配等通知消息。
+
+三、信息的存储与保护
+1. 所有数据存储在腾讯云云开发数据库中。
+2. 手机号码等敏感信息仅用于服务必要场景，不会公开展示。
+3. 你可以在「我的」页面修改或删除个人信息。
+
+四、你的权利
+你可以通过退出登录来停止使用本服务，或在微信小程序设置中撤回已授权的权限。
+
+五、联系我们
+如有任何隐私相关问题，请通过小程序内的「帮助与反馈」联系我们。
+        </text>
+      </scroll-view>
+    </view>
+  </block>
+
+  <!-- ====== 登录模式 ====== -->
+  <block wx:else>
+    <view class="bg-decor">
+      <view class="bg-circle c1"></view>
+      <view class="bg-circle c2"></view>
+      <view class="bg-circle c3"></view>
+    </view>
+
+    <view class="login-body">
+      <!-- Logo 区（蓝底 + 白色学术帽 → 与网页端统一） -->
+      <view class="logo-area">
+        <view class="logo-icon"><text>🎓</text></view>
+        <text class="app-name">智配家教</text>
+        <text class="app-tagline">找到最适合你的家教订单</text>
+      </view>
+
+      <!-- 特性简述 -->
+      <view class="features">
+        <view class="feature-item">
+          <text class="feat-icon">智能匹配</text>
+          <text class="feat-text">附近订单精准推荐</text>
+        </view>
+        <view class="feature-item">
+          <text class="feat-icon">快速响应</text>
+          <text class="feat-text">一键报名快人一步</text>
+        </view>
+        <view class="feature-item">
+          <text class="feat-icon">实时提醒</text>
+          <text class="feat-text">订单状态即时推送</text>
+        </view>
+      </view>
+
+      <!-- 登录按钮区域 -->
+      <view class="login-actions">
+        <!-- 手机号授权登录 -->
+        <button
+          class="login-btn login-btn-phone {{logging ? 'logging' : ''}}"
+          open-type="getPhoneNumber"
+          bindgetphonenumber="onGetPhoneNumber"
+          disabled="{{logging}}"
+          loading="{{logging}}"
+        >
+          <text wx:if="{{!logging}}" class="login-btn-icon">📱</text>
+          <text wx:if="{{!logging}}" class="login-btn-text">手机号快捷登录</text>
+          <text wx:else class="login-btn-text">登录中...</text>
+        </button>
+
+        <view class="login-divider">
+          <view class="divider-line"></view>
+          <text class="divider-text">其他登录方式</text>
+          <view class="divider-line"></view>
+        </view>
+
+        <!-- 微信授权登录（不获取手机号） -->
+        <button
+          class="login-btn login-btn-wechat {{logging ? 'logging' : ''}}"
+          bindtap="onWechatLogin"
+          disabled="{{logging}}"
+        >
+          <text class="login-btn-icon wechat-icon">💬</text>
+          <text class="login-btn-text">微信用户一键登录</text>
+        </button>
+
+        <view class="privacy-notice">
+          <text class="privacy-desc">登录即表示同意</text>
+          <text class="privacy-link" bindtap="onViewPrivacy">《智配家教隐私政策》</text>
+        </view>
+      </view>
+
+      <view class="login-footer">
+        <text class="footer-text">你的手机号仅用于身份识别，不会向家长公开展示</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 隐私弹窗 -->
+  <privacy-popup
+    visible="{{showPrivacy}}"
+    bind:agree="onPrivacyAgree"
+    bind:disagree="onPrivacyDisagree"
+    bind:close="onClosePrivacy"
+  />
+</view>

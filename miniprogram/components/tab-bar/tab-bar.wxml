@@ -1,0 +1,54 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{tabs}}"
+    wx:key="key"
+    class="tab-item {{active === item.key ? 'active' : ''}}"
+    data-key="{{item.key}}"
+    bindtap="onTap"
+  >
+    <!-- 首页图标 -->
+    <view wx:if="{{item.icon === 'home'}}" class="tb-icon">
+      <view class="icon-home {{active === item.key ? 'fill' : ''}}">
+        <view class="home-roof"></view>
+        <view class="home-body"></view>
+        <view class="home-door"></view>
+      </view>
+    </view>
+
+    <!-- 订单图标 -->
+    <view wx:elif="{{item.icon === 'orders'}}" class="tb-icon">
+      <view class="icon-orders {{active === item.key ? 'fill' : ''}}">
+        <view class="orders-paper">
+          <view class="orders-line"></view>
+          <view class="orders-line short"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 消息图标 -->
+    <view wx:elif="{{item.icon === 'messages'}}" class="tb-icon">
+      <view class="icon-messages {{active === item.key ? 'fill' : ''}}">
+        <view class="msg-bell"></view>
+      </view>
+    </view>
+
+    <!-- 我的图标 -->
+    <view wx:elif="{{item.icon === 'profile'}}" class="tb-icon">
+      <view class="icon-profile {{active === item.key ? 'fill' : ''}}">
+        <view class="prof-head"></view>
+        <view class="prof-body"></view>
+      </view>
+    </view>
+
+    <text class="tb-text">{{item.text}}</text>
+
+    <!-- 数字角标 -->
+    <view
+      wx:if="{{(item.key === 'my-orders' && badgeOrders > 0) || (item.key === 'messages' && badgeMessages > 0)}}"
+      class="tb-badge"
+    >{{item.key === 'my-orders' ? badgeOrders : badgeMessages}}</view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="tb-safe-area"></view>
+</view>

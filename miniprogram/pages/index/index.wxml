@@ -1,0 +1,29 @@
+<view class="page">
+  <!-- 顶部问候 -->
+  <view class="header">
+    <text class="greeting">下午好</text>
+    <text class="name">{{userInfo.nickName || '用户'}}</text>
+    <view class="role-badge agent">中介</view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="actions">
+    <view class="action-card">
+      <view class="action-icon">📋</view>
+      <text class="action-title">发布订单</text>
+      <text class="action-desc">创建新的家教需求</text>
+    </view>
+    <view class="action-card">
+      <view class="action-icon">👀</view>
+      <text class="action-title">看板</text>
+      <text class="action-desc">管理匹配与跟进</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty">
+    <text class="empty-icon">📭</text>
+    <text class="empty-title">暂无订单</text>
+    <text class="empty-desc">点击上方发布第一个订单</text>
+  </view>
+</view>

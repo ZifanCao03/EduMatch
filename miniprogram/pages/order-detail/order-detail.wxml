@@ -1,0 +1,207 @@
+<!-- ====== 订单详情页 ====== -->
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-back" bindtap="onBack">
+        <text class="nav-icon-char">‹</text>
+      </view>
+      <text class="nav-title">订单详情</text>
+      <button class="nav-share-btn" open-type="share">
+        <text class="nav-icon-char">⋯</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载订单详情...</text>
+  </view>
+
+  <!-- 订单详情主体 -->
+  <block wx:elif="{{!loading && order._id}}">
+    <scroll-view
+      class="detail-scroll"
+      scroll-y="{{true}}"
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+    >
+      <!-- ========== Hero 区域：紫色渐变 ========== -->
+      <view class="hero-section">
+        <!-- 订单编号行 -->
+        <view class="hero-meta">
+          <text class="hero-order-no" wx:if="{{order.orderNumber}}">#{{order.orderNumber}}</text>
+          <text class="hero-status {{order.status === 'recruiting' ? 'hero-recruiting' : 'hero-closed'}}">
+            {{order.status === 'recruiting' ? '招募中' : '已关闭'}}
+          </text>
+        </view>
+
+        <!-- 主标题：科目·年级 -->
+        <view class="hero-subject">
+          {{order.subject || (order.subjects && order.subjects[0]) || '待定科目'}}
+          <text class="hero-grade" wx:if="{{order.grade}}"> · {{order.grade}}</text>
+        </view>
+
+        <!-- 发布时间 + 报名人数 -->
+        <view class="hero-sub">
+          <text class="hero-pub-time" wx:if="{{timeText}}">发布于 {{timeText}}</text>
+          <view class="hero-sub-divider" wx:if="{{timeText && applicantCount > 0}}"></view>
+          <text class="hero-applicants" wx:if="{{applicantCount > 0}}">
+            {{applicantCount}} 人已报名
+          </text>
+        </view>
+
+        <!-- 大价格 -->
+        <view class="hero-price-block">
+          <text class="hero-price-symbol">¥</text>
+          <text class="hero-price-value">{{order.price_min}}</text>
+          <text class="hero-price-range" wx:if="{{order.price_max && order.price_max !== order.price_min}}">~ {{order.price_max}}</text>
+          <text class="hero-price-unit">/小时</text>
+        </view>
+      </view>
+
+      <!-- ========== 匹配分析卡片：绿色渐变 ========== -->
+      <view class="match-card">
+        <view class="match-card-header">
+          <text class="match-card-title">匹配分析</text>
+          <text class="match-card-sub">基于你的教师档案智能分析</text>
+        </view>
+
+        <view class="match-body">
+          <!-- 大环形匹配分 -->
+          <view class="match-score-ring">
+            <view class="ring-outer">
+              <view class="ring-inner">
+                <text class="ring-score">{{matchScore}}</text>
+                <text class="ring-label">匹配度</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 匹配项列表 -->
+          <view class="match-items">
+            <view class="match-item" wx:for="{{matchItems}}" wx:key="label">
+              <view class="mi-icon-wrap {{item.status}}">
+                <text wx:if="{{item.status === 'pass'}}">✓</text>
+                <text wx:elif="{{item.status === 'warn'}}">⚠</text>
+                <text wx:else>✗</text>
+              </view>
+              <text class="mi-label">{{item.label}}</text>
+              <text class="mi-result {{item.status}}">{{item.result}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- ========== 订单信息卡片 ========== -->
+      <view class="info-card">
+        <view class="info-card-title">订单信息</view>
+
+        <view class="info-row">
+          <text class="info-label">科目 / 年级</text>
+          <text class="info-value">
+            {{order.subject || (order.subjects && order.subjects[0]) || '-'}}
+            <text wx:if="{{order.grade}}"> / {{order.grade}}</text>
+          </text>
+        </view>
+
+        <view class="info-row" wx:if="{{order.address_detail || order.address}}">
+          <text class="info-label">上课地址</text>
+          <text class="info-value">{{order.address_detail || order.address}}</text>
+        </view>
+
+        <view class="info-row" wx:if="{{order.frequency || order.duration}}">
+          <text class="info-label">上课时间</text>
+          <text class="info-value">
+            {{order.frequency || '-'}}<text wx:if="{{order.frequency && order.duration}}">，</text>{{order.duration || ''}}
+          </text>
+        </view>
+
+        <view class="info-row">
+          <text class="info-label">课时费</text>
+          <text class="info-value info-price">
+            ¥{{order.price_min}} ~ ¥{{order.price_max}} /小时
+          </text>
+        </view>
+
+        <view class="info-row" wx:if="{{order.gender}}">
+          <text class="info-label">性别要求</text>
+          <text class="info-value">{{order.gender}}</text>
+        </view>
+
+        <view class="info-row" wx:if="{{order.school}}">
+          <text class="info-label">学校要求</text>
+          <text class="info-value">{{order.school}}</text>
+        </view>
+      </view>
+
+      <!-- ========== 家长描述 ========== -->
+      <view class="desc-card" wx:if="{{order.remark}}">
+        <view class="desc-card-title">家长描述</view>
+        <text class="desc-card-text">{{order.remark}}</text>
+      </view>
+
+      <!-- ========== 底部留白 ========== -->
+      <view class="detail-bottom-spacer"></view>
+    </scroll-view>
+
+    <!-- ========== 底部操作栏 ========== -->
+    <view class="bottom-bar">
+      <button class="bb-btn bb-favorite {{isFavorited ? 'favorited' : ''}}" bindtap="onToggleFavorite">
+        <text class="bb-icon">{{isFavorited ? '★' : '☆'}}</text>
+        <text class="bb-label">{{isFavorited ? '已收藏' : '收藏'}}</text>
+      </button>
+      <button class="bb-btn bb-apply" bindtap="onShowApply" disabled="{{order.status !== 'recruiting'}}">
+        <text class="bb-label">{{order.status === 'recruiting' ? '报名' : (order.status === 'in_progress' ? '已有人接单' : '已关闭')}}</text>
+      </button>
+      <button class="bb-btn bb-take" bindtap="onTakeOrder" disabled="{{order.status !== 'recruiting'}}" wx:if="{{order.status === 'recruiting'}}">
+        <text class="bb-label">直接接单</text>
+      </button>
+    </view>
+  </block>
+
+  <!-- 订单不存在 -->
+  <view class="empty-state" wx:elif="{{!loading && !order._id}}">
+    <text class="empty-text">订单不存在或已删除</text>
+    <button class="empty-btn" bindtap="onBack">返回上页</button>
+  </view>
+
+  <!-- ========== 报名弹窗（底部弹出） ========== -->
+  <view class="apply-overlay {{showApplyModal ? 'show' : ''}}" bindtap="onHideApply">
+    <view class="apply-sheet {{showApplyModal ? 'slide-up' : ''}}" catchtap>
+      <!-- 弹窗标题 -->
+      <view class="apply-sheet-header">
+        <text class="apply-sheet-title">报名订单</text>
+        <text class="apply-sheet-close" bindtap="onHideApply">取消</text>
+      </view>
+
+      <!-- 订单摘要 -->
+      <view class="apply-order-summary">
+        <text class="aos-subject">
+          {{order.subject || (order.subjects && order.subjects[0]) || '订单'}}<text wx:if="{{order.grade}}"> · {{order.grade}}</text>
+        </text>
+        <text class="aos-price">¥{{order.price_min}}~¥{{order.price_max}}/小时</text>
+      </view>
+
+      <!-- 自我介绍 -->
+      <view class="apply-form">
+        <view class="apply-form-label">自我介绍</view>
+        <textarea
+          class="apply-textarea"
+          placeholder="介绍一下你自己，比如教学经验、擅长方向、时间安排等，让家长更了解你..."
+          placeholder-class="apply-placeholder"
+          maxlength="500"
+          value="{{selfIntro}}"
+          bindinput="onSelfIntroInput"
+        />
+        <text class="apply-char-count">{{selfIntro.length}}/500</text>
+      </view>
+
+      <!-- 确认报名按钮 -->
+      <button class="apply-submit-btn" bindtap="onConfirmApply" disabled="{{selfIntro.trim().length === 0 || applying}}" loading="{{applying}}">
+        确认报名
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,145 @@
+<view class="page">
+  <!-- ====== 渐变头部 ====== -->
+  <view class="header" style="padding-top: {{statusBarHeight + 20}}rpx;">
+    <view class="header-top">
+      <view class="avatar">{{avatarInitial}}</view>
+      <view class="greeting-box">
+        <text class="greeting">你好，{{greetingName}} 👋</text>
+        <text class="greeting-sub">今日为你智能推荐 {{todayRecommendations}} 个优质家教订单</text>
+      </view>
+    </view>
+    <!-- 装饰波浪 -->
+    <view class="header-wave"></view>
+  </view>
+
+  <!-- ====== 三张统计卡片 ====== -->
+  <view class="stats-row">
+    <view class="stat-card">
+      <text class="stat-value highlight">{{highestMatch}}%</text>
+      <text class="stat-label">最高匹配度</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{todayRecommendations}}</text>
+      <text class="stat-label">今日推荐</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{totalOrders}}</text>
+      <text class="stat-label">全部订单</text>
+    </view>
+  </view>
+
+  <!-- ====== 智能推荐 ====== -->
+  <view class="section" wx:if="{{recommendations.length > 0}}">
+    <view class="section-head">
+      <text class="section-title">✨ 智能推荐</text>
+      <text class="section-hint">基于你的画像精准匹配</text>
+    </view>
+
+    <view
+      wx:for="{{recommendations}}"
+      wx:key="_id"
+      class="rec-card"
+      bindtap="navigateToDetail"
+      data-id="{{item._id}}"
+    >
+      <!-- 顶部：匹配度 + 薪资 -->
+      <view class="rec-top">
+        <view class="match-badge {{item.isUrgent ? 'urgent-badge' : ''}}">
+          <text wx:if="{{item.isUrgent}}">急聘🔥</text>
+          <text wx:else>{{item.matchScore}}% 匹配</text>
+        </view>
+        <text class="rec-salary">¥{{item.price_min}}-{{item.price_max}}/时</text>
+      </view>
+
+      <!-- 信息区 -->
+      <view class="rec-body">
+        <text class="rec-title">{{item.subject}} · {{item.grade || '年级不限'}}</text>
+        <view class="rec-meta">
+          <text class="rec-meta-item">📍 {{item.address_detail || '待定'}}</text>
+          <text class="rec-meta-item">⏰ {{item.frequency || '灵活安排'}} {{item.duration ? '· ' + item.duration + '小时/次' : ''}}</text>
+        </view>
+        <!-- 标签 -->
+        <view class="rec-tags">
+          <text class="tag tag-commute">{{item.commuteTime || '30分钟'}}通勤</text>
+          <text class="tag tag-time">{{item.timeMatch || '时间吻合'}}</text>
+          <text class="tag tag-gender" wx:if="{{item.gender}}">{{item.gender === '男' ? '需男老师' : '需女老师'}}</text>
+          <text class="tag tag-urgent" wx:if="{{item.isUrgent}}">急聘</text>
+        </view>
+      </view>
+
+      <!-- 推荐理由 -->
+      <view class="rec-reason" wx:if="{{item.matchScore >= 90 || item.isUrgent}}">
+        <text class="reason-icon">💡</text>
+        <text class="reason-text">{{item.remark || '根据你的画像，该订单与你的匹配度非常高，建议优先联系'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ====== 订单广场 ====== -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">📋 订单广场</text>
+      <text class="section-hint">共 {{totalOrders}} 个在招订单</text>
+    </view>
+
+    <!-- 筛选条 -->
+    <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="filter-row">
+        <view
+          wx:for="{{filterChips}}"
+          wx:key="*this"
+          class="filter-chip {{currentFilter === item ? 'chip-active' : ''}}"
+          bindtap="filterOrders"
+          data-filter="{{item}}"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="loading-box">
+      <text class="loading-text">正在加载订单...</text>
+    </view>
+
+    <!-- 订单列表 -->
+    <block wx:elif="{{filteredOrders.length > 0}}">
+      <view
+        wx:for="{{filteredOrders}}"
+        wx:key="_id"
+        class="order-card"
+        bindtap="navigateToDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="order-icon-box">
+          <text class="order-icon-text">{{item.subject ? item.subject.charAt(0) : '教'}}</text>
+        </view>
+        <view class="order-body">
+          <view class="order-row1">
+            <text class="order-subject">{{item.subject}}家教</text>
+            <text class="order-pay">¥{{item.price_min}}-{{item.price_max}}/时</text>
+          </view>
+          <view class="order-row2">
+            <text class="order-grade" wx:if="{{item.grade}}">{{item.grade}}</text>
+            <text class="order-location">{{item.address_detail || '待定'}}</text>
+          </view>
+          <view class="order-row3">
+            <text class="order-schedule">{{item.frequency || '灵活'}} · {{item.duration || '2小时'}}/次</text>
+            <text class="order-applicants">{{item.applicantCount || 0}}人已申请</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无符合条件的订单</text>
+      <text class="empty-hint">可以尝试切换筛选条件</text>
+    </view>
+
+    <!-- 底部占位，防止被 tab-bar 遮挡 -->
+    <view class="bottom-spacer"></view>
+  </view>
+
+  <!-- ====== 底部导航 ====== -->
+  <tab-bar active="home"></tab-bar>
+</view>

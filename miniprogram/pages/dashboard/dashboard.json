@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "订单看板",
+  "usingComponents": {
+    "tab-bar": "/components/tab-bar/tab-bar"
+  }
+}

@@ -1,0 +1,102 @@
+.page {
+  padding: 40rpx 32rpx;
+  min-height: 100vh;
+  background: #F2F2F7;
+}
+
+/* 头部 */
+.header {
+  margin-bottom: 40rpx;
+}
+
+.greeting {
+  display: block;
+  font-size: 30rpx;
+  color: #8E8E93;
+  margin-bottom: 4rpx;
+}
+
+.name {
+  display: block;
+  font-size: 60rpx;
+  font-weight: 700;
+  color: #1C1C1E;
+  letter-spacing: -1rpx;
+  margin-bottom: 16rpx;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.role-badge.agent {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+/* 操作卡片 */
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 48rpx;
+}
+
+.action-card {
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 32rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.action-card:active {
+  background: #F2F2F7;
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1C1C1E;
+  margin-bottom: 6rpx;
+}
+
+.action-desc {
+  font-size: 24rpx;
+  color: #8E8E93;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: #8E8E93;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #C7C7CC;
+}

@@ -1,0 +1,334 @@
+<!-- ====== 个人画像编辑页 ====== -->
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-left" bindtap="onBack">
+        <text class="nav-back-icon">‹</text>
+      </view>
+      <text class="nav-title">个人画像</text>
+    </view>
+  </view>
+
+  <scroll-view class="page-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- ====== Section 1: 基本信息 ====== -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">
+          <view class="title-bar"></view>
+          <text>基本信息</text>
+        </view>
+      </view>
+      <view class="card form-card">
+        <view class="form-item">
+          <text class="form-label">姓名</text>
+          <input
+            class="form-input"
+            placeholder="请输入姓名"
+            value="{{form.name}}"
+            bindinput="onFieldInput"
+            data-field="name"
+            maxlength="20"
+            placeholder-style="color:#C7C7CC;"
+          />
+        </view>
+        <view class="form-divider"></view>
+        <!-- 学校（带联想） -->
+        <view class="form-item form-item-autocomplete">
+          <text class="form-label">学校</text>
+          <view class="autocomplete-wrap">
+            <input
+              class="form-input"
+              placeholder="请输入学校名称"
+              value="{{form.school}}"
+              bindinput="onSchoolInput"
+              bindblur="onBlurSchool"
+              maxlength="30"
+              placeholder-style="color:#C7C7CC;"
+            />
+            <view class="suggestions-dropdown" wx:if="{{showSchoolSuggestions}}">
+              <view
+                wx:for="{{schoolSuggestions}}"
+                wx:key="*this"
+                class="suggestion-item"
+                bindtap="onSelectSchoolSuggestion"
+                data-value="{{item}}"
+              >{{item}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="form-divider"></view>
+        <!-- 专业（带联想） -->
+        <view class="form-item form-item-autocomplete">
+          <text class="form-label">专业</text>
+          <view class="autocomplete-wrap">
+            <input
+              class="form-input"
+              placeholder="请输入专业名称"
+              value="{{form.major}}"
+              bindinput="onMajorInput"
+              bindblur="onBlurMajor"
+              maxlength="30"
+              placeholder-style="color:#C7C7CC;"
+            />
+            <view class="suggestions-dropdown" wx:if="{{showMajorSuggestions}}">
+              <view
+                wx:for="{{majorSuggestions}}"
+                wx:key="*this"
+                class="suggestion-item"
+                bindtap="onSelectMajorSuggestion"
+                data-value="{{item}}"
+              >{{item}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="form-divider"></view>
+        <view class="form-item">
+          <text class="form-label">年级</text>
+          <input
+            class="form-input"
+            placeholder="如：大三 / 研二"
+            value="{{form.grade}}"
+            bindinput="onFieldInput"
+            data-field="grade"
+            maxlength="10"
+            placeholder-style="color:#C7C7CC;"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== Section 2: 教学能力 ====== -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">
+          <view class="title-bar"></view>
+          <text>教学能力</text>
+        </view>
+      </view>
+
+      <!-- 可教年级与科目（组合表单） -->
+      <view class="card">
+        <view class="tag-section-label">可教年级与科目</view>
+        <view
+          wx:for="{{teachingItems}}"
+          wx:key="index"
+          wx:for-item="ti"
+          wx:for-index="tiIdx"
+          class="teaching-row"
+        >
+          <view class="teaching-row-top">
+            <text class="teaching-row-label">组合 {{tiIdx + 1}}</text>
+            <text
+              wx:if="{{teachingItems.length > 1}}"
+              class="teaching-row-del"
+              bindtap="onRemoveTeachingItem"
+              data-index="{{tiIdx}}"
+            >删除</text>
+          </view>
+          <!-- 年级 -->
+          <view class="teaching-field">
+            <text class="teaching-field-label">年级</text>
+            <view class="tag-grid teaching-tag-grid">
+              <view
+                wx:for="{{gradeOptions}}"
+                wx:key="*this"
+                wx:for-item="g"
+                class="tag-item {{ti.grade === g ? 'tag-active' : ''}}"
+                bindtap="onSetTeachingGrade"
+                data-row="{{tiIdx}}"
+                data-value="{{g}}"
+              >{{g}}</view>
+            </view>
+          </view>
+          <!-- 科目 -->
+          <view class="teaching-field">
+            <text class="teaching-field-label">科目</text>
+            <view class="tag-grid teaching-tag-grid">
+              <view
+                wx:for="{{subjectOptions}}"
+                wx:key="*this"
+                wx:for-item="s"
+                class="tag-item {{ti.subject === s ? 'tag-active' : ''}}"
+                bindtap="onSetTeachingSubject"
+                data-row="{{tiIdx}}"
+                data-value="{{s}}"
+              >{{s}}</view>
+            </view>
+          </view>
+        </view>
+        <view class="add-teaching-btn" bindtap="onAddTeachingItem">
+          <text>+ 添加一组</text>
+        </view>
+      </view>
+
+      <!-- 教学特色标签 -->
+      <view class="card">
+        <view class="tag-section-label">教学特色标签</view>
+        <view class="tag-grid">
+          <view
+            wx:for="{{traitTags}}"
+            wx:key="name"
+            class="tag-item trait-tag {{item.selected ? 'tag-active' : ''}} {{deletingTag === item.name && item.isCustom ? 'deleting' : ''}}"
+            bindtap="onToggleTrait"
+            data-index="{{index}}"
+            bindlongpress="onLongPressCustomTag"
+            data-index="{{index}}"
+          >
+            {{item.name}}
+            <text wx:if="{{deletingTag === item.name && item.isCustom}}" class="tag-remove" catchtap="onRemoveCustomTrait" data-index="{{index}}">×</text>
+          </view>
+          <!-- + 自定义按钮 -->
+          <view class="tag-item add-tag-btn" bindtap="onShowCustomInput" wx:if="{{!showCustomInput}}">
+            <text>+ 自定义</text>
+          </view>
+        </view>
+        <!-- 自定义标签输入区（点击 + 自定义后显示） -->
+        <view class="custom-tag-input" wx:if="{{showCustomInput}}">
+          <input
+            class="custom-tag-field"
+            placeholder="输入标签（最多5字）"
+            value="{{customTraitInput}}"
+            bindinput="onTraitInput"
+            placeholder-style="color:#C7C7CC;"
+            focus="{{true}}"
+          />
+          <view class="custom-tag-cancel" bindtap="onHideCustomInput"><text>取消</text></view>
+          <view class="custom-tag-add {{customTraitInput ? 'add-ready' : ''}}" catchtap="onAddCustomTrait">
+            <text>添加</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== Section 3: 求职意向 ====== -->
+    <view class="section">
+      <view class="section-header">
+        <view class="section-title">
+          <view class="title-bar"></view>
+          <text>求职意向</text>
+        </view>
+      </view>
+
+      <!-- 常驻地址 -->
+      <view class="card">
+        <view class="form-item-location" bindtap="onChooseLocation">
+          <text class="form-label">常驻地址</text>
+          <view class="location-value" wx:if="{{location.address}}">
+            <view class="loc-info">
+              <text class="loc-name">{{location.name || '已选位置'}}</text>
+              <text class="loc-addr">{{location.address}}</text>
+            </view>
+            <text class="loc-arrow">›</text>
+          </view>
+          <view class="location-empty" wx:else>
+            <text class="form-placeholder">点击选择地址</text>
+            <text class="loc-arrow">›</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 最大通勤时间 slider -->
+      <view class="card">
+        <view class="slider-section">
+          <view class="slider-header">
+            <text class="slider-label">接受最大通勤时间</text>
+            <text class="slider-value">{{form.max_commute}} 分钟</text>
+          </view>
+          <slider
+            class="custom-slider"
+            min="15"
+            max="120"
+            step="5"
+            value="{{form.max_commute}}"
+            block-size="20"
+            activeColor="#4f46e5"
+            backgroundColor="#E5E5EA"
+            bindchange="onCommuteSliderChange"
+          />
+          <view class="slider-range">
+            <text>15分钟</text>
+            <text>120分钟</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 最低期望时薪 slider -->
+      <view class="card">
+        <view class="slider-section">
+          <view class="slider-header">
+            <text class="slider-label">最低期望时薪</text>
+            <text class="slider-value">¥{{form.min_price}}/小时</text>
+          </view>
+          <slider
+            class="custom-slider"
+            min="0"
+            max="200"
+            step="5"
+            value="{{form.min_price}}"
+            block-size="20"
+            activeColor="#4f46e5"
+            backgroundColor="#E5E5EA"
+            bindchange="onPriceSliderChange"
+          />
+          <view class="slider-range">
+            <text>¥0</text>
+            <text>¥200</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 可授课时间 grid -->
+      <view class="card">
+        <view class="tag-section-label">可授课时间</view>
+        <view class="time-grid">
+          <!-- 表头 -->
+          <view class="time-header-row">
+            <view class="time-corner"></view>
+            <view
+              wx:for="{{weekdayLabels}}"
+              wx:key="*this"
+              class="time-header-cell"
+            >
+              {{item}}
+            </view>
+          </view>
+          <!-- 时间行 -->
+          <view
+            wx:for="{{timeSlotKeys}}"
+            wx:for-item="slotKey"
+            wx:for-index="slotIdx"
+            wx:key="slotIdx"
+            class="time-row"
+          >
+            <view class="time-row-label">
+              <text>{{timeSlotLabels[slotKey]}}</text>
+            </view>
+            <view
+              wx:for="{{weekdayKeys}}"
+              wx:for-item="dayKey"
+              wx:for-index="dayIdx"
+              wx:key="dayIdx"
+              class="time-cell {{available_times[dayKey][slotKey] ? 'time-cell-active' : ''}}"
+              bindtap="onToggleTimeSlot"
+              data-day="{{dayKey}}"
+              data-slot="{{slotKey}}"
+            >
+              <text wx:if="{{available_times[dayKey][slotKey]}}">✓</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全间距（给固定按钮留空间） -->
+    <view class="safe-bottom-area"></view>
+  </scroll-view>
+
+  <!-- ====== 底部固定保存按钮 ====== -->
+  <view class="bottom-bar">
+    <button class="save-btn-main {{submitting ? 'btn-disabled' : ''}}" bindtap="onSave" disabled="{{submitting}}" loading="{{submitting}}">
+      {{submitting ? '保存中...' : '保存'}}
+    </button>
+  </view>
+</view>

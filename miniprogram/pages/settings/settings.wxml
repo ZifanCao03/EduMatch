@@ -1,0 +1,150 @@
+<!-- ====== 设置 · Apple 风格 ====== -->
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-left" bindtap="onBack"><text class="nav-back-icon">‹</text></view>
+      <text class="nav-title">设置</text>
+    </view>
+  </view>
+
+  <scroll-view class="page-body" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- ====== 消息通知提醒 ====== -->
+    <view class="section">
+      <view class="section-title">消息通知提醒</view>
+      <view class="card">
+        <!-- 订单通知 -->
+        <view class="cell">
+          <view class="cell-left">
+            <view class="cell-icon-wrap" style="background: #EDE9FE;">
+              <text class="cell-icon">📋</text>
+            </view>
+            <view class="cell-text-wrap">
+              <text class="cell-title">订单通知</text>
+              <text class="cell-desc">新订单匹配、订单状态变更提醒</text>
+            </view>
+          </view>
+          <switch
+            checked="{{notifications.order}}"
+            bindchange="onToggleNotification"
+            data-key="order"
+            color="#4f46e5"
+          />
+        </view>
+
+        <view class="cell-divider"></view>
+
+        <!-- 系统通知 -->
+        <view class="cell">
+          <view class="cell-left">
+            <view class="cell-icon-wrap" style="background: #DBEAFE;">
+              <text class="cell-icon">🔔</text>
+            </view>
+            <view class="cell-text-wrap">
+              <text class="cell-title">系统通知</text>
+              <text class="cell-desc">平台更新、维护等系统消息</text>
+            </view>
+          </view>
+          <switch
+            checked="{{notifications.system}}"
+            bindchange="onToggleNotification"
+            data-key="system"
+            color="#4f46e5"
+          />
+        </view>
+
+        <view class="cell-divider"></view>
+
+        <!-- 活动通知 -->
+        <view class="cell">
+          <view class="cell-left">
+            <view class="cell-icon-wrap" style="background: #FEF3C7;">
+              <text class="cell-icon">🎉</text>
+            </view>
+            <view class="cell-text-wrap">
+              <text class="cell-title">活动通知</text>
+              <text class="cell-desc">促销活动、优惠信息推送</text>
+            </view>
+          </view>
+          <switch
+            checked="{{notifications.activity}}"
+            bindchange="onToggleNotification"
+            data-key="activity"
+            color="#4f46e5"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 通用 ====== -->
+    <view class="section">
+      <view class="section-title">通用</view>
+      <view class="card">
+        <view class="cell" bindtap="onClearCache">
+          <view class="cell-left">
+            <view class="cell-icon-wrap" style="background: #F2F2F7;">
+              <text class="cell-icon">🗑</text>
+            </view>
+            <text class="cell-title">清除缓存</text>
+          </view>
+          <view class="cell-right">
+            <text class="cell-hint">{{cacheSize}}</text>
+            <text class="cell-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 协议 ====== -->
+    <view class="section">
+      <view class="section-title">协议</view>
+      <view class="card">
+        <view class="cell" bindtap="onPrivacy">
+          <view class="cell-left">
+            <view class="cell-icon-wrap" style="background: #FCE7F3;">
+              <text class="cell-icon">🔒</text>
+            </view>
+            <text class="cell-title">隐私协议</text>
+          </view>
+          <view class="cell-right">
+            <text class="cell-arrow">›</text>
+          </view>
+        </view>
+
+        <view class="cell-divider"></view>
+
+        <view class="cell" bindtap="onUserAgreement">
+          <view class="cell-left">
+            <view class="cell-icon-wrap" style="background: #E8F4FD;">
+              <text class="cell-icon">📄</text>
+            </view>
+            <text class="cell-title">用户协议</text>
+          </view>
+          <view class="cell-right">
+            <text class="cell-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 退出登录 ====== -->
+    <view class="logout-area">
+      <view class="logout-btn" bindtap="onShowLogout">
+        <text>退出登录</text>
+      </view>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+
+  <!-- ====== 退出确认 Bottom Sheet ====== -->
+  <view class="logout-mask" wx:if="{{showLogoutSheet}}" catchtap="onHideLogout"></view>
+  <view class="logout-sheet {{showLogoutSheet ? 'show' : ''}}">
+    <view class="ls-handle"></view>
+    <text class="ls-title">确定退出登录吗？</text>
+    <text class="ls-desc">退出后需要重新授权登录</text>
+    <view class="ls-btn danger" bindtap="onConfirmLogout">退出登录</view>
+    <view class="ls-btn cancel" bindtap="onHideLogout">取消</view>
+  </view>
+</view>

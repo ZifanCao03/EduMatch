@@ -1,0 +1,176 @@
+/* ====== 个人反馈 · Apple HIG 风格 ====== */
+
+.page {
+  min-height: 100vh;
+  background: #F2F2F7;
+  padding: 24rpx 32rpx 60rpx;
+}
+
+/* ====== 分组 ====== */
+.group {
+  margin-bottom: 28rpx;
+}
+
+.group-title {
+  font-size: 26rpx;
+  color: #8E8E93;
+  padding: 0 8rpx 12rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.required {
+  color: #FF3B30;
+}
+
+.count-tip {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: #C7C7CC;
+}
+
+.group-body {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.03);
+}
+
+/* ====== Picker 行 ====== */
+.picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+  min-height: 88rpx;
+}
+
+.picker-label {
+  font-size: 30rpx;
+  color: #1C1C1E;
+}
+
+.picker-arrow {
+  font-size: 36rpx;
+  color: #C7C7CC;
+}
+
+/* ====== 反馈内容文本域 ====== */
+.content-input {
+  width: 100%;
+  min-height: 240rpx;
+  padding: 24rpx 28rpx;
+  font-size: 30rpx;
+  color: #1C1C1E;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* ====== 图片上传 ====== */
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+}
+
+.img-remove {
+  position: absolute;
+  top: 6rpx;
+  right: 6rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 24rpx;
+}
+
+.image-add {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #C7C7CC;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  transition: all 0.15s;
+}
+
+.image-add:active {
+  background: #F2F2F7;
+}
+
+.add-icon {
+  font-size: 56rpx;
+  color: #C7C7CC;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.add-text {
+  font-size: 24rpx;
+  color: #C7C7CC;
+}
+
+/* ====== 联系方式输入 ====== */
+.contact-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 28rpx;
+  font-size: 30rpx;
+  color: #1C1C1E;
+  box-sizing: border-box;
+}
+
+/* ====== 提交按钮 ====== */
+.submit-area {
+  padding: 20rpx 0 40rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 88rpx;
+  background: #007AFF;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 122, 255, 0.25);
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.submit-btn:active {
+  background: #0062CC;
+  transform: scale(0.98);
+}
+
+.submit-btn[disabled] {
+  background: #C7C7CC;
+  box-shadow: none;
+}

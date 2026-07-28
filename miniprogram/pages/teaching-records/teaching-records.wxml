@@ -1,0 +1,83 @@
+<!-- ====== 授课记录 ====== -->
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <view class="nav-left" bindtap="onBack"><text class="nav-back-icon">‹</text></view>
+      <text class="nav-title">授课记录</text>
+    </view>
+  </view>
+
+  <scroll-view class="page-body" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- ====== 有记录 ====== -->
+    <view class="record-list" wx:if="{{records.length > 0}}">
+      <view
+        wx:for="{{records}}"
+        wx:key="_id"
+        class="record-card"
+        bindtap="onRecordTap"
+        data-id="{{item._id}}"
+      >
+        <!-- 卡片头部 -->
+        <view class="card-header">
+          <text class="card-title">{{item.title}}</text>
+          <view class="card-status" style="color: {{item.statusColor}}; background: {{item.statusColor}}15;">
+            <text>{{item.statusLabel}}</text>
+          </view>
+        </view>
+
+        <!-- 信息行 -->
+        <view class="card-info">
+          <view class="info-row">
+            <text class="info-icon">📚</text>
+            <text class="info-label">科目</text>
+            <text class="info-value">{{item.subject}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon">🎓</text>
+            <text class="info-label">年级</text>
+            <text class="info-value">{{item.grade}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon">🕐</text>
+            <text class="info-label">时间</text>
+            <text class="info-value">{{item.time}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon">📍</text>
+            <text class="info-label">地点</text>
+            <text class="info-value">{{item.address}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon">💰</text>
+            <text class="info-label">薪资</text>
+            <text class="info-value money">¥{{item.price}}/h</text>
+          </view>
+        </view>
+
+        <view class="card-arrow">
+          <text>查看详情</text>
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 空状态 ====== -->
+    <view class="empty-state" wx:elif="{{!loading}}">
+      <view class="empty-icon-wrap">
+        <text class="empty-icon">📭</text>
+      </view>
+      <text class="empty-title">暂无授课记录</text>
+      <text class="empty-desc">接单后，授课记录将在这里显示</text>
+    </view>
+
+    <!-- ====== 加载中 ====== -->
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

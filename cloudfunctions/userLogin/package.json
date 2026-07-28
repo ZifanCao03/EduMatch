@@ -1,0 +1,9 @@
+{
+  "name": "userLogin",
+  "version": "1.0.0",
+  "description": "处理用户手机号登录：获取 openid、解密手机号、维护用户记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
