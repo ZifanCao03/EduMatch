@@ -7,7 +7,7 @@ const _ = db.command
 // ========== 生产环境配置（替换为你的真实值）==========
 const SMS_APP_ID = '1400XXXXXX'     // 短信应用 SDK AppID
 const SMS_APP_KEY = '你的AppKey'     // 短信应用 AppKey
-const SMS_SIGN = '派派'              // 短信签名（需审核通过）
+const SMS_SIGN = 'EduMatch'              // 短信签名（需审核通过）
 const SMS_TEMPLATE_ID = '1234567'    // 模板ID（需审核通过）
 const CODE_EXPIRE_MINUTES = 5
 // =====================================================

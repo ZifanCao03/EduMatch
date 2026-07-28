@@ -1,7 +1,7 @@
 <view class="page">
   <!-- 顶部问候 -->
   <view class="header">
-    <text class="greeting">{{userInfo.nickname ? '👋 ' + userInfo.nickname + '，早上好' : '欢迎来到派派'}}</text>
+    <text class="greeting">{{userInfo.nickname ? '👋 ' + userInfo.nickname + '，早上好' : '欢迎来到EduMatch'}}</text>
     <text class="subtitle">找到最适合你的家教订单</text>
   </view>
 

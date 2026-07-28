@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "派派",
+  "navigationBarTitleText": "EduMatch",
   "usingComponents": {
     "tab-bar": "/components/tab-bar/tab-bar"
   }

@@ -5,11 +5,11 @@
     <view class="privacy-detail-page">
       <view class="privacy-detail-header">
         <text class="privacy-detail-back" bindtap="onBack">返回</text>
-        <text class="privacy-detail-title">智配家教隐私政策</text>
+        <text class="privacy-detail-title">EduMatch隐私政策</text>
       </view>
       <scroll-view class="privacy-detail-body" scroll-y="true">
         <text class="privacy-detail-text">
-智配家教隐私政策
+EduMatch隐私政策
 更新日期：2026年7月26日
 
 一、我们收集的信息
@@ -50,7 +50,7 @@
       <!-- Logo 区（蓝底 + 白色学术帽 → 与网页端统一） -->
       <view class="logo-area">
         <view class="logo-icon"><text>🎓</text></view>
-        <text class="app-name">智配家教</text>
+        <text class="app-name">EduMatch</text>
         <text class="app-tagline">找到最适合你的家教订单</text>
       </view>
 
@@ -103,7 +103,7 @@
 
         <view class="privacy-notice">
           <text class="privacy-desc">登录即表示同意</text>
-          <text class="privacy-link" bindtap="onViewPrivacy">《智配家教隐私政策》</text>
+          <text class="privacy-link" bindtap="onViewPrivacy">《EduMatch隐私政策》</text>
         </view>
       </view>
 

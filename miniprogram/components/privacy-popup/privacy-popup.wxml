@@ -4,13 +4,13 @@
     <!-- 标题 -->
     <view class="privacy-header">
       <text class="privacy-title">🔒 隐私政策</text>
-      <text class="privacy-subtitle">在你使用智配家教服务前，请阅读并同意以下协议</text>
+      <text class="privacy-subtitle">在你使用EduMatch服务前，请阅读并同意以下协议</text>
     </view>
 
     <!-- 协议内容摘要 -->
     <scroll-view class="privacy-content" scroll-y="true">
       <text class="privacy-text">
-        智配家教小程序（以下简称"我们"）深知个人信息对你的重要性，我们将按照法律法规的规定，保护你的个人信息及隐私安全。
+        EduMatch小程序（以下简称"我们"）深知个人信息对你的重要性，我们将按照法律法规的规定，保护你的个人信息及隐私安全。
 
         **我们收集的信息：**
         · 手机号码：用于账号注册和身份识别
@@ -33,7 +33,7 @@
         <text wx:if="{{agreed}}" class="check-icon">✓</text>
       </view>
       <text class="check-text">我已阅读并同意</text>
-      <text class="check-link" bindtap="onViewPolicy">《智配家教隐私政策》</text>
+      <text class="check-link" bindtap="onViewPolicy">《EduMatch隐私政策》</text>
     </view>
 
     <!-- 操作按钮 -->

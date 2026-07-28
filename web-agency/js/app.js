@@ -1,5 +1,5 @@
 /* ================================================================
-   派派 · 中介端 Web · Application Logic v4
+   EduMatch · 中介端 Web · Application Logic v4
    7-page SPA + CloudBase + Tesseract.js OCR + AI Parse + Chart.js + Tencent Maps
    ================================================================ */
 
@@ -2058,7 +2058,7 @@ async function handleLogout() { location.reload(); }
 
   /* 全局调试工具：在 Console 运行 paipaiDebug() 查看完整数据流 */
   window.paipaiDebug = async function() {
-    console.group('🔍 派派数据诊断');
+    console.group('🔍 EduMatch数据诊断');
     console.log('currentPage:', currentPage);
     console.log('allOrders.length:', allOrders.length);
     console.log('_pendingOrders keys:', Object.keys(_pendingOrders));

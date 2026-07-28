@@ -117,7 +117,7 @@ Page({
     this.setData({ logging: false })
 
     if (result.isNew) {
-      wx.showToast({ title: '欢迎加入智配家教！', icon: 'none', duration: 2000 })
+      wx.showToast({ title: '欢迎加入EduMatch！', icon: 'none', duration: 2000 })
     }
 
     setTimeout(() => {
